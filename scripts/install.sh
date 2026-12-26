@@ -51,13 +51,13 @@ while [ $# -gt 0 ]; do
     --check) MODE=check ;;
     --fake) MODE=fake ;;
     --apply) MODE=apply ;;
-    --image) IMAGE=$2; shift ;;
+    --image) [ $# -ge 2 ] || { echo "--image needs a value" >&2; usage >&2; exit 2; }; IMAGE=$2; shift ;;
     --build-image) BUILD_IMAGE=1 ;;
     --push-image) PUSH_IMAGE=1; BUILD_IMAGE=1 ;;
-    --cluster-toml) CLUSTER_TOML=$2; shift ;;
-    --secret-store) SECRET_STORE=$2; shift ;;
-    --upstream-url) UPSTREAM_URL=$2; shift ;;
-    --virtax-install) VIRTAX_INSTALL=$2; shift ;;
+    --cluster-toml) [ $# -ge 2 ] || { echo "--cluster-toml needs a value" >&2; usage >&2; exit 2; }; CLUSTER_TOML=$2; shift ;;
+    --secret-store) [ $# -ge 2 ] || { echo "--secret-store needs a value" >&2; usage >&2; exit 2; }; SECRET_STORE=$2; shift ;;
+    --upstream-url) [ $# -ge 2 ] || { echo "--upstream-url needs a value" >&2; usage >&2; exit 2; }; UPSTREAM_URL=$2; shift ;;
+    --virtax-install) [ $# -ge 2 ] || { echo "--virtax-install needs a value" >&2; usage >&2; exit 2; }; VIRTAX_INSTALL=$2; shift ;;
     --bootstrap) BOOTSTRAP=1 ;;
     --skip-npm) SKIP_NPM=1 ;;
     -h|--help) usage; exit 0 ;;
@@ -65,6 +65,10 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+
+if [ "$MODE" != apply ] && { [ "$BUILD_IMAGE" -eq 1 ] || [ "$PUSH_IMAGE" -eq 1 ] || [ "$BOOTSTRAP" -eq 1 ]; }; then
+  echo "--build-image, --push-image and --bootstrap require --apply" >&2; exit 2
+fi
 
 need() {
   command -v "$1" >/dev/null 2>&1 || { echo "missing prerequisite: $1" >&2; exit 1; }

@@ -4,6 +4,13 @@
  * from the caller, which on Virtax is WhoIs: the worker names the machine
  * that owns the source address, so identical forks are still distinct.
  */
+import { timingSafeEqual } from "node:crypto";
+
+const MAX_AUDIT = 1000;
+function equalSecret(a,b){const x=Buffer.from(String(a));const y=Buffer.from(String(b));return x.length===y.length && timingSafeEqual(x,y);}
+function stripAuth(headers={}){return Object.fromEntries(Object.entries(headers).filter(([k])=>k.toLowerCase()!=="authorization"));}
+function scrubResponse(v, secret){if(typeof v==="string")return v.split(secret).join("[redacted]");if(Array.isArray(v))return v.map(x=>scrubResponse(x,secret));if(v&&typeof v==="object")return Object.fromEntries(Object.entries(v).filter(([k])=>k.toLowerCase()!=="authorization").map(([k,x])=>[k,scrubResponse(x,secret)]));return v;}
+
 export class SecretsProxy {
   #realCredential;
   #dummy;
@@ -35,10 +42,10 @@ export class SecretsProxy {
    */
   async handle({ identity, dummy, scope, request }) {
     const decide = (allowed, reason) => {
-      this.#audit.push({ identity, scope, allowed, reason });
+      this.#audit.push({ identity, scope, allowed, reason }); if(this.#audit.length>MAX_AUDIT)this.#audit.splice(0,this.#audit.length-MAX_AUDIT);
       return allowed;
     };
-    if (dummy !== this.#dummy) {
+    if (!equalSecret(dummy,this.#dummy)) {
       decide(false, "bad dummy");
       return { ok: false, status: 401, reason: "bad dummy" };
     }
@@ -58,9 +65,9 @@ export class SecretsProxy {
     decide(true, "allowed");
     const response = await this.#upstream({
       ...request,
-      headers: { ...(request.headers ?? {}), authorization: `Bearer ${this.#realCredential}` },
+      headers: { ...stripAuth(request.headers ?? {}), authorization: `Bearer ${this.#realCredential}` },
     });
-    return { ok: true, status: 200, response };
+    return { ok: true, status: 200, response: scrubResponse(response,this.#realCredential) };
   }
 
   audit() {

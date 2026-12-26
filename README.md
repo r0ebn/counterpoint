@@ -83,7 +83,7 @@ in `results/cluster-session2.json`:
 | Paired difference variance | 227,304 |
 | Cross-seed unpaired difference variance | 2,829,791 |
 | Variance ratio | 0.0803, about 92 percent lower paired variance |
-| Paired outcome correlation | 0.924 |
+| Paired outcome correlation | 0.9241 |
 | Mean paired difference | 414.97 |
 | Median paired difference | 373.11 |
 | Point ready, median / p95 | 0.214 s / 0.220 s |
@@ -223,8 +223,31 @@ references. This is not a wrapper around one API call.
 - `scripts/install.sh`: one-command check, fake, and operator apply.
 - `scripts/render-cluster-service.py`: idempotent `cluster.toml` merge.
 - `scripts/session2.py`: 30-pair cluster session with controls.
-- `docs/INTEGRATION.md`: integration plan and first-session raw results.
-- `docs/VIDEO.md`: three-minute demo script and shot list.
+- `docs/INTEGRATION.md`: public integration and operator notes.
+- `docs/VIDEO.md`: final three-minute demo script and shot list.
+
+## Prior art and the narrow claim
+
+Counterfactual forking itself is not claimed as empty ground. Multiverse
+explores live counterfactual forking and debugging, Twin compares machine
+copies that differ by a key, and MITOSIS searches speculative futures from
+one point. WhoIs-bound secret proxying also has prior art in vx-branch and
+kiln; Counterpoint's proxy is a supporting safety layer, not a claim to be
+the first secrets proxy.
+
+The narrow, measured claim is the paired estimator: identical live memory,
+identical event tape, exactly one treatment difference, hash verification
+before counting, zero treatment giving exactly zero difference, and a
+30-pair real-cluster variance ratio of 0.0803 against a labelled cross-seed
+unpaired baseline. The same dummy yielding different scopes on two
+memory-identical forks is integrated with that experiment so real APIs can
+be used without placing the real credential in the point.
+
+Verify the published numbers from raw data in one command:
+
+```sh
+npm run verify
+```
 
 ## What is new
 

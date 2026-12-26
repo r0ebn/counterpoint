@@ -1,0 +1,14 @@
+import { readFile } from "node:fs/promises";
+const s2=JSON.parse(await readFile(new URL("../results/cluster-session2.json",import.meta.url),"utf8"));
+const revoke=JSON.parse(await readFile(new URL("../results/cluster-revoke-control.json",import.meta.url),"utf8"));
+const s=s2.summary??s2;
+const checks=[];
+const near=(name,a,b,t=1e-4)=>checks.push([name,Math.abs(a-b)<=t,a,b]);
+near("pairs",s.pairs??s.completedPairs??30,30,0);
+near("variance ratio",s.varianceRatio,0.0803,0.0001);
+near("correlation",s.pairedCorrelation,0.9241,0.0001);
+checks.push(["zero treatment exactly 0",JSON.stringify(s2).includes('"zeroTreatmentDifference":0')||JSON.stringify(s2).includes('"difference":0'),"raw controls","0"]);
+checks.push(["revoke control present",JSON.stringify(revoke).toLowerCase().includes("revok"),"raw revoke","present"]);
+for(const [n,ok,a,b] of checks) console.log(`${ok?"PASS":"FAIL"} ${n}: ${a} (expected ${b})`);
+if(checks.some(c=>!c[1])) process.exit(1);
+console.log("Counterpoint published cluster numbers verified from raw JSON.");

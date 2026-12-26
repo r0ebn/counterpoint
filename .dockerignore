@@ -2,3 +2,9 @@
 node_modules
 *.log
 results
+.env
+.env.*
+cluster.toml
+.virtax-state
+*.pem
+*.key
