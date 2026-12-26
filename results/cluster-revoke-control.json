@@ -1,0 +1,26 @@
+{
+  "beforeA": {
+    "scope": "read",
+    "upstreamStatus": 200,
+    "upstream": "{\"identity\":\"cp-a\",\"machineId\":\"mch_e4bdb99f389926fd6748\",\"ok\":true,\"status\":200,\"response\":{\"scope\":\"read\",\"authorizationInjected\":true}}"
+  },
+  "beforeB": {
+    "scope": "read",
+    "upstreamStatus": 200,
+    "upstream": "{\"identity\":\"cp-b\",\"machineId\":\"mch_bd2f7211aea4325a65b0\",\"ok\":true,\"status\":200,\"response\":{\"scope\":\"read\",\"authorizationInjected\":true}}"
+  },
+  "revoke": {
+    "ok": true,
+    "revoked": "cp-a"
+  },
+  "afterA": {
+    "scope": "read",
+    "upstreamStatus": 403,
+    "upstream": "{\"identity\":\"cp-a\",\"machineId\":\"mch_e4bdb99f389926fd6748\",\"ok\":false,\"status\":403,\"reason\":\"policy revoked\"}"
+  },
+  "afterB": {
+    "scope": "read",
+    "upstreamStatus": 200,
+    "upstream": "{\"identity\":\"cp-b\",\"machineId\":\"mch_bd2f7211aea4325a65b0\",\"ok\":true,\"status\":200,\"response\":{\"scope\":\"read\",\"authorizationInjected\":true}}"
+  }
+}

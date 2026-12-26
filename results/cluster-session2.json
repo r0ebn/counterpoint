@@ -1,0 +1,2604 @@
+{
+  "product": "Counterpoint",
+  "session": "cluster-session2",
+  "startedAtUnix": 1798255770.0146797,
+  "plan": {
+    "pairs": 30,
+    "seeds": [
+      1000,
+      1131,
+      1262,
+      1393,
+      1524,
+      1655,
+      1786,
+      1917,
+      2048,
+      2179,
+      2310,
+      2441,
+      2572,
+      2703,
+      2834,
+      2965,
+      3096,
+      3227,
+      3358,
+      3489,
+      3620,
+      3751,
+      3882,
+      4013,
+      4144,
+      4275,
+      4406,
+      4537,
+      4668,
+      4799
+    ],
+    "treatmentA": 1.0,
+    "treatmentB": 1.6,
+    "timeoutMinutes": 22.0,
+    "out": "results/cluster-session2.json",
+    "hibernateCmdConfigured": false
+  },
+  "pairs": [
+    {
+      "index": 0,
+      "seed": 1000,
+      "point": "pnt_75fc542bc9288e40412a",
+      "captureCallSeconds": 0.009154697999292694,
+      "pointReadySeconds": 0.41640705400004663,
+      "seeded": {
+        "ok": true,
+        "seed": 1000,
+        "counter": 0,
+        "stateHash": "862443a9f94c3eb3f3ec87a577bfba34907fc2b508636b5c50560ba50dc59ad1",
+        "tapeHash": "cb6d28c24f29877597f9b1031c295a457f1538c1ee10e6261d864ef95a4b9f06"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_88055dfa8838031728a7",
+          "diskCopyCallSeconds": 0.010920366000391368,
+          "diskCopyReadySeconds": 0.004922911999528878,
+          "createWaitSeconds": 0.1486210889997892,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_76a0c77adb67a25567cd",
+          "diskCopyCallSeconds": 0.012252237999746285,
+          "diskCopyReadySeconds": 0.009610746999896946,
+          "createWaitSeconds": 0.18432140500044625,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 1000,
+        "counter": 7,
+        "stateHash": "862443a9f94c3eb3f3ec87a577bfba34907fc2b508636b5c50560ba50dc59ad1",
+        "tapeHash": "cb6d28c24f29877597f9b1031c295a457f1538c1ee10e6261d864ef95a4b9f06"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 1000,
+        "counter": 10,
+        "stateHash": "862443a9f94c3eb3f3ec87a577bfba34907fc2b508636b5c50560ba50dc59ad1",
+        "tapeHash": "cb6d28c24f29877597f9b1031c295a457f1538c1ee10e6261d864ef95a4b9f06"
+      },
+      "a": {
+        "seed": 1000,
+        "treatment": 1,
+        "stateHash": "862443a9f94c3eb3f3ec87a577bfba34907fc2b508636b5c50560ba50dc59ad1",
+        "tapeHash": "cb6d28c24f29877597f9b1031c295a457f1538c1ee10e6261d864ef95a4b9f06",
+        "counter": 12,
+        "pnl": 959.3643954951328,
+        "approved": 52,
+        "rejected": 188,
+        "finalStateHash": "eb7778efff0577fa09addbe7dc2366c5e734419aa0d0c57b19cecc044e3b79c8"
+      },
+      "b": {
+        "seed": 1000,
+        "treatment": 1.6,
+        "stateHash": "862443a9f94c3eb3f3ec87a577bfba34907fc2b508636b5c50560ba50dc59ad1",
+        "tapeHash": "cb6d28c24f29877597f9b1031c295a457f1538c1ee10e6261d864ef95a4b9f06",
+        "counter": 12,
+        "pnl": 1378.6077757026903,
+        "approved": 68,
+        "rejected": 172,
+        "finalStateHash": "fad3fa09d835f693e02e1e7536b123ab12ac8570c0fa8117135908c6fe3d8f40"
+      },
+      "difference": 419.2433802075575,
+      "elapsedSeconds": 2.455830309999328
+    },
+    {
+      "index": 1,
+      "seed": 1131,
+      "point": "pnt_bc5d01f775284f4fa2e4",
+      "captureCallSeconds": 0.01651484900048672,
+      "pointReadySeconds": 0.21342530299989448,
+      "seeded": {
+        "ok": true,
+        "seed": 1131,
+        "counter": 0,
+        "stateHash": "8127b24511565daf1d624c42c505651014668a421cb752e90686d74a051303a1",
+        "tapeHash": "e9ece2731587f34c5448d1678105e88069b0f566712be2f60131e603a0bcca67"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_da9c21b47b73a18a791f",
+          "diskCopyCallSeconds": 0.00859213700005057,
+          "diskCopyReadySeconds": 0.005224786000326276,
+          "createWaitSeconds": 0.08749487600016437,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_c8fcfc8943bbff7e1aa1",
+          "diskCopyCallSeconds": 0.015065872999912244,
+          "diskCopyReadySeconds": 0.010665937999874586,
+          "createWaitSeconds": 0.13036222200025804,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 1131,
+        "counter": 8,
+        "stateHash": "8127b24511565daf1d624c42c505651014668a421cb752e90686d74a051303a1",
+        "tapeHash": "e9ece2731587f34c5448d1678105e88069b0f566712be2f60131e603a0bcca67"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 1131,
+        "counter": 11,
+        "stateHash": "8127b24511565daf1d624c42c505651014668a421cb752e90686d74a051303a1",
+        "tapeHash": "e9ece2731587f34c5448d1678105e88069b0f566712be2f60131e603a0bcca67"
+      },
+      "a": {
+        "seed": 1131,
+        "treatment": 1,
+        "stateHash": "8127b24511565daf1d624c42c505651014668a421cb752e90686d74a051303a1",
+        "tapeHash": "e9ece2731587f34c5448d1678105e88069b0f566712be2f60131e603a0bcca67",
+        "counter": 13,
+        "pnl": 1436.4385629342573,
+        "approved": 48,
+        "rejected": 192,
+        "finalStateHash": "008df35a1ccbd2bf61a5cf9453e0be4735182f27d5ab206dc1e3d2e6c267bcaa"
+      },
+      "b": {
+        "seed": 1131,
+        "treatment": 1.6,
+        "stateHash": "8127b24511565daf1d624c42c505651014668a421cb752e90686d74a051303a1",
+        "tapeHash": "e9ece2731587f34c5448d1678105e88069b0f566712be2f60131e603a0bcca67",
+        "counter": 14,
+        "pnl": 2692.4767492198002,
+        "approved": 62,
+        "rejected": 178,
+        "finalStateHash": "bdbb58b6ca5ba0557dbff42f816d104fddefc424da67d17d6496d0689e48be96"
+      },
+      "difference": 1256.038186285543,
+      "elapsedSeconds": 2.7885030990000814
+    },
+    {
+      "index": 2,
+      "seed": 1262,
+      "point": "pnt_b05fc29f519c3c479644",
+      "captureCallSeconds": 0.01186271400001715,
+      "pointReadySeconds": 0.21332222700038983,
+      "seeded": {
+        "ok": true,
+        "seed": 1262,
+        "counter": 0,
+        "stateHash": "70c867780234a6aebf3b090af3e3817771f4a53a35fbdf5ea1622f07ac78aed1",
+        "tapeHash": "c104242f573983acd81556ca3739b4a14c041b919404af1d9e1f22415ac48636"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_1164272244cd2db72fc5",
+          "diskCopyCallSeconds": 0.010076892999677511,
+          "diskCopyReadySeconds": 0.0099019600002066,
+          "createWaitSeconds": 0.0971216589996402,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_377c98789212dc4243b8",
+          "diskCopyCallSeconds": 0.012454089000129898,
+          "diskCopyReadySeconds": 0.009856337999735842,
+          "createWaitSeconds": 0.1498652750005931,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 1262,
+        "counter": 8,
+        "stateHash": "70c867780234a6aebf3b090af3e3817771f4a53a35fbdf5ea1622f07ac78aed1",
+        "tapeHash": "c104242f573983acd81556ca3739b4a14c041b919404af1d9e1f22415ac48636"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 1262,
+        "counter": 11,
+        "stateHash": "70c867780234a6aebf3b090af3e3817771f4a53a35fbdf5ea1622f07ac78aed1",
+        "tapeHash": "c104242f573983acd81556ca3739b4a14c041b919404af1d9e1f22415ac48636"
+      },
+      "a": {
+        "seed": 1262,
+        "treatment": 1,
+        "stateHash": "70c867780234a6aebf3b090af3e3817771f4a53a35fbdf5ea1622f07ac78aed1",
+        "tapeHash": "c104242f573983acd81556ca3739b4a14c041b919404af1d9e1f22415ac48636",
+        "counter": 14,
+        "pnl": -179.46205700152532,
+        "approved": 49,
+        "rejected": 191,
+        "finalStateHash": "c810584368db8d3466fd08761dd92b67379186c07eecc3481e40a71feb4f08c9"
+      },
+      "b": {
+        "seed": 1262,
+        "treatment": 1.6,
+        "stateHash": "70c867780234a6aebf3b090af3e3817771f4a53a35fbdf5ea1622f07ac78aed1",
+        "tapeHash": "c104242f573983acd81556ca3739b4a14c041b919404af1d9e1f22415ac48636",
+        "counter": 15,
+        "pnl": 924.1259937704926,
+        "approved": 52,
+        "rejected": 188,
+        "finalStateHash": "6931c3b7c9936d6e71b30069cc5d3f77e4d5970f3d7601c161c8c62e232268a9"
+      },
+      "difference": 1103.588050772018,
+      "elapsedSeconds": 2.9707390499997928
+    },
+    {
+      "index": 3,
+      "seed": 1393,
+      "point": "pnt_9f080cde061331bec212",
+      "captureCallSeconds": 0.010592210999675444,
+      "pointReadySeconds": 0.21975451600064844,
+      "seeded": {
+        "ok": true,
+        "seed": 1393,
+        "counter": 0,
+        "stateHash": "1eb72b74aa973b40fcaa93eb8bbc994194f51a8b15f08862f4091b8b3cb1065e",
+        "tapeHash": "d7c5b9a37727fcc9ee8f79294d9aea09f7b0433dc71ad10018da95a24cf85621"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_f55a93aac98c93c8f144",
+          "diskCopyCallSeconds": 0.013746502000685723,
+          "diskCopyReadySeconds": 0.006249922999813862,
+          "createWaitSeconds": 0.11139466500026174,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_e2c328a1dbc41c322aa8",
+          "diskCopyCallSeconds": 0.012921258999995189,
+          "diskCopyReadySeconds": 0.007338501999583968,
+          "createWaitSeconds": 0.1396920819997831,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 1393,
+        "counter": 3,
+        "stateHash": "1eb72b74aa973b40fcaa93eb8bbc994194f51a8b15f08862f4091b8b3cb1065e",
+        "tapeHash": "d7c5b9a37727fcc9ee8f79294d9aea09f7b0433dc71ad10018da95a24cf85621"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 1393,
+        "counter": 7,
+        "stateHash": "1eb72b74aa973b40fcaa93eb8bbc994194f51a8b15f08862f4091b8b3cb1065e",
+        "tapeHash": "d7c5b9a37727fcc9ee8f79294d9aea09f7b0433dc71ad10018da95a24cf85621"
+      },
+      "a": {
+        "seed": 1393,
+        "treatment": 1,
+        "stateHash": "1eb72b74aa973b40fcaa93eb8bbc994194f51a8b15f08862f4091b8b3cb1065e",
+        "tapeHash": "d7c5b9a37727fcc9ee8f79294d9aea09f7b0433dc71ad10018da95a24cf85621",
+        "counter": 8,
+        "pnl": 2718.1069205475633,
+        "approved": 47,
+        "rejected": 193,
+        "finalStateHash": "e91f59a8a5c4d48bb81e754a06323a6998283305323fd565bbf70610e8b81071"
+      },
+      "b": {
+        "seed": 1393,
+        "treatment": 1.6,
+        "stateHash": "1eb72b74aa973b40fcaa93eb8bbc994194f51a8b15f08862f4091b8b3cb1065e",
+        "tapeHash": "d7c5b9a37727fcc9ee8f79294d9aea09f7b0433dc71ad10018da95a24cf85621",
+        "counter": 9,
+        "pnl": 2643.3855755409904,
+        "approved": 67,
+        "rejected": 173,
+        "finalStateHash": "8300b0435efd9f36d35a5cb32e94bc78572b2ec7a97c8cb387182deafbb71dc8"
+      },
+      "difference": -74.72134500657285,
+      "elapsedSeconds": 2.872025386999667
+    },
+    {
+      "index": 4,
+      "seed": 1524,
+      "point": "pnt_ce0e7f6b9502417551be",
+      "captureCallSeconds": 0.010381138000411738,
+      "pointReadySeconds": 0.2167473079998672,
+      "seeded": {
+        "ok": true,
+        "seed": 1524,
+        "counter": 0,
+        "stateHash": "03527390cf1252b1ce17417df4cff67eddb29defd279352f88547369a23bfebe",
+        "tapeHash": "54d109bd8ebcee5df1b6918fd7aae9691db7b799e2428c3a7486c1623de60189"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_df634b92abe42529dd46",
+          "diskCopyCallSeconds": 0.012208056000417855,
+          "diskCopyReadySeconds": 0.005298697999933211,
+          "createWaitSeconds": 0.09629277300064132,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_c1397e4c29dfa09156d7",
+          "diskCopyCallSeconds": 0.013106810999488516,
+          "diskCopyReadySeconds": 0.008430802000475524,
+          "createWaitSeconds": 0.13195974200061755,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 1524,
+        "counter": 8,
+        "stateHash": "03527390cf1252b1ce17417df4cff67eddb29defd279352f88547369a23bfebe",
+        "tapeHash": "54d109bd8ebcee5df1b6918fd7aae9691db7b799e2428c3a7486c1623de60189"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 1524,
+        "counter": 11,
+        "stateHash": "03527390cf1252b1ce17417df4cff67eddb29defd279352f88547369a23bfebe",
+        "tapeHash": "54d109bd8ebcee5df1b6918fd7aae9691db7b799e2428c3a7486c1623de60189"
+      },
+      "a": {
+        "seed": 1524,
+        "treatment": 1,
+        "stateHash": "03527390cf1252b1ce17417df4cff67eddb29defd279352f88547369a23bfebe",
+        "tapeHash": "54d109bd8ebcee5df1b6918fd7aae9691db7b799e2428c3a7486c1623de60189",
+        "counter": 14,
+        "pnl": -1015.2552700487246,
+        "approved": 49,
+        "rejected": 191,
+        "finalStateHash": "82465da22013cac5eb4e032e5d09e3479645e08f9b21c29ac5a7220c57a45515"
+      },
+      "b": {
+        "seed": 1524,
+        "treatment": 1.6,
+        "stateHash": "03527390cf1252b1ce17417df4cff67eddb29defd279352f88547369a23bfebe",
+        "tapeHash": "54d109bd8ebcee5df1b6918fd7aae9691db7b799e2428c3a7486c1623de60189",
+        "counter": 13,
+        "pnl": -604.413189867474,
+        "approved": 62,
+        "rejected": 178,
+        "finalStateHash": "8315c8d8cf9cc3211e029691330c16c815fbf240dece91e5d7ee10c9ae9efc9a"
+      },
+      "difference": 410.8420801812506,
+      "elapsedSeconds": 2.7240262450004593
+    },
+    {
+      "index": 5,
+      "seed": 1655,
+      "point": "pnt_16cccccf0141bc69a9cc",
+      "captureCallSeconds": 0.011990246000095794,
+      "pointReadySeconds": 0.21417189399926428,
+      "seeded": {
+        "ok": true,
+        "seed": 1655,
+        "counter": 0,
+        "stateHash": "6ff0e85e617d16f7e900ad8bf78c68cde097089e6649a18b25dc5f4999f37970",
+        "tapeHash": "be183ad71cce924efcef59ee6c06d48d3374d5254b3225b0c571711b9e5cdd9b"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_b413b1d62613ec2c7764",
+          "diskCopyCallSeconds": 0.007928707000246504,
+          "diskCopyReadySeconds": 0.005234946999735257,
+          "createWaitSeconds": 0.09398739100015518,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_2f809fae5e4957ff95e6",
+          "diskCopyCallSeconds": 0.012330655000369006,
+          "diskCopyReadySeconds": 0.018654340000466618,
+          "createWaitSeconds": 0.13334644499991555,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 1655,
+        "counter": 9,
+        "stateHash": "6ff0e85e617d16f7e900ad8bf78c68cde097089e6649a18b25dc5f4999f37970",
+        "tapeHash": "be183ad71cce924efcef59ee6c06d48d3374d5254b3225b0c571711b9e5cdd9b"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 1655,
+        "counter": 13,
+        "stateHash": "6ff0e85e617d16f7e900ad8bf78c68cde097089e6649a18b25dc5f4999f37970",
+        "tapeHash": "be183ad71cce924efcef59ee6c06d48d3374d5254b3225b0c571711b9e5cdd9b"
+      },
+      "a": {
+        "seed": 1655,
+        "treatment": 1,
+        "stateHash": "6ff0e85e617d16f7e900ad8bf78c68cde097089e6649a18b25dc5f4999f37970",
+        "tapeHash": "be183ad71cce924efcef59ee6c06d48d3374d5254b3225b0c571711b9e5cdd9b",
+        "counter": 15,
+        "pnl": 316.5291457560968,
+        "approved": 42,
+        "rejected": 198,
+        "finalStateHash": "9143315f2c4439f5fec745d6d4dc8db97fbfb4345c19e5becd272db030926813"
+      },
+      "b": {
+        "seed": 1655,
+        "treatment": 1.6,
+        "stateHash": "6ff0e85e617d16f7e900ad8bf78c68cde097089e6649a18b25dc5f4999f37970",
+        "tapeHash": "be183ad71cce924efcef59ee6c06d48d3374d5254b3225b0c571711b9e5cdd9b",
+        "counter": 16,
+        "pnl": 903.9482264387768,
+        "approved": 81,
+        "rejected": 159,
+        "finalStateHash": "fe2ec3cccebef8cd6f3fb44f99f3d79cf77dafbf86276163d29b4bc98255c221"
+      },
+      "difference": 587.41908068268,
+      "elapsedSeconds": 2.9602187110003797
+    },
+    {
+      "index": 6,
+      "seed": 1786,
+      "point": "pnt_ca4cf03c43997fa1d1dc",
+      "captureCallSeconds": 0.014712164000229677,
+      "pointReadySeconds": 0.22048302599978342,
+      "seeded": {
+        "ok": true,
+        "seed": 1786,
+        "counter": 0,
+        "stateHash": "2c19f7fd07993b44effa8903a778b9b8f5e026327c21475512d7a11f75b591a7",
+        "tapeHash": "604d6f18acd034e639c7e95188f26f792320f0a2e4dffadcf85952f8dcc2b9fc"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_ab54762177f3e4fe53d8",
+          "diskCopyCallSeconds": 0.009475889999521314,
+          "diskCopyReadySeconds": 0.004540994999842951,
+          "createWaitSeconds": 0.12513809100073559,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_d97c5b217405c96fde0b",
+          "diskCopyCallSeconds": 0.01773251899976458,
+          "diskCopyReadySeconds": 0.00825423399965075,
+          "createWaitSeconds": 0.1613287419995686,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 1786,
+        "counter": 7,
+        "stateHash": "2c19f7fd07993b44effa8903a778b9b8f5e026327c21475512d7a11f75b591a7",
+        "tapeHash": "604d6f18acd034e639c7e95188f26f792320f0a2e4dffadcf85952f8dcc2b9fc"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 1786,
+        "counter": 11,
+        "stateHash": "2c19f7fd07993b44effa8903a778b9b8f5e026327c21475512d7a11f75b591a7",
+        "tapeHash": "604d6f18acd034e639c7e95188f26f792320f0a2e4dffadcf85952f8dcc2b9fc"
+      },
+      "a": {
+        "seed": 1786,
+        "treatment": 1,
+        "stateHash": "2c19f7fd07993b44effa8903a778b9b8f5e026327c21475512d7a11f75b591a7",
+        "tapeHash": "604d6f18acd034e639c7e95188f26f792320f0a2e4dffadcf85952f8dcc2b9fc",
+        "counter": 13,
+        "pnl": 2503.6656527853684,
+        "approved": 47,
+        "rejected": 193,
+        "finalStateHash": "57e5ccc93a33d2dac28ecbd9aaf2aa7197826faa08cfa71fc36af4c361109738"
+      },
+      "b": {
+        "seed": 1786,
+        "treatment": 1.6,
+        "stateHash": "2c19f7fd07993b44effa8903a778b9b8f5e026327c21475512d7a11f75b591a7",
+        "tapeHash": "604d6f18acd034e639c7e95188f26f792320f0a2e4dffadcf85952f8dcc2b9fc",
+        "counter": 13,
+        "pnl": 2483.136813047662,
+        "approved": 64,
+        "rejected": 176,
+        "finalStateHash": "2768f9b98f974fc79658ff16e9233c70ccaec195730f306ec817436e60193d59"
+      },
+      "difference": -20.52883973770622,
+      "elapsedSeconds": 2.8889033370005563
+    },
+    {
+      "index": 7,
+      "seed": 1917,
+      "point": "pnt_e759e4d112b42673d770",
+      "captureCallSeconds": 0.01156098000046768,
+      "pointReadySeconds": 0.21295350400032476,
+      "seeded": {
+        "ok": true,
+        "seed": 1917,
+        "counter": 0,
+        "stateHash": "9a9e2b2c8aa0d3f5498e19b5165f980cbda9521a3302dfc022e51bd6137d2611",
+        "tapeHash": "f7cdb56792228f0657272b1ac1cb3936f8da110646110bc927d36ac1876bb98a"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_0a9845ef645415962af2",
+          "diskCopyCallSeconds": 0.008105087999865646,
+          "diskCopyReadySeconds": 0.00962102099947515,
+          "createWaitSeconds": 0.12295377299960819,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_3cc35aa3e333da17112b",
+          "diskCopyCallSeconds": 0.009234676999767544,
+          "diskCopyReadySeconds": 0.007938968999951612,
+          "createWaitSeconds": 0.1274611389999336,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 1917,
+        "counter": 7,
+        "stateHash": "9a9e2b2c8aa0d3f5498e19b5165f980cbda9521a3302dfc022e51bd6137d2611",
+        "tapeHash": "f7cdb56792228f0657272b1ac1cb3936f8da110646110bc927d36ac1876bb98a"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 1917,
+        "counter": 10,
+        "stateHash": "9a9e2b2c8aa0d3f5498e19b5165f980cbda9521a3302dfc022e51bd6137d2611",
+        "tapeHash": "f7cdb56792228f0657272b1ac1cb3936f8da110646110bc927d36ac1876bb98a"
+      },
+      "a": {
+        "seed": 1917,
+        "treatment": 1,
+        "stateHash": "9a9e2b2c8aa0d3f5498e19b5165f980cbda9521a3302dfc022e51bd6137d2611",
+        "tapeHash": "f7cdb56792228f0657272b1ac1cb3936f8da110646110bc927d36ac1876bb98a",
+        "counter": 12,
+        "pnl": 646.6556322763962,
+        "approved": 54,
+        "rejected": 186,
+        "finalStateHash": "f395541bc79feaf756e8c0bb2bd4289b72df6494e4b2f33f4ec0501fd286db52"
+      },
+      "b": {
+        "seed": 1917,
+        "treatment": 1.6,
+        "stateHash": "9a9e2b2c8aa0d3f5498e19b5165f980cbda9521a3302dfc022e51bd6137d2611",
+        "tapeHash": "f7cdb56792228f0657272b1ac1cb3936f8da110646110bc927d36ac1876bb98a",
+        "counter": 13,
+        "pnl": 1199.1063277027506,
+        "approved": 78,
+        "rejected": 162,
+        "finalStateHash": "abda95856ddfd1183dc866a40571396ab01ff36f15b878f588b571aa20c70954"
+      },
+      "difference": 552.4506954263544,
+      "elapsedSeconds": 2.567440777000229
+    },
+    {
+      "index": 8,
+      "seed": 2048,
+      "point": "pnt_e5a35e6794d7449dfc78",
+      "captureCallSeconds": 0.009678454999630048,
+      "pointReadySeconds": 0.2125758649999625,
+      "seeded": {
+        "ok": true,
+        "seed": 2048,
+        "counter": 0,
+        "stateHash": "5631bc9dce12fa04aa616c2ae029186514265a0dd2ca6e2f4a18f3da79f30ea1",
+        "tapeHash": "cd66b4588428a7fc47fe90807bcd35ed14884e296d28f3cd2bb35d2c33700141"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_e93a05c2d6b4d9680e7c",
+          "diskCopyCallSeconds": 0.014469170999291237,
+          "diskCopyReadySeconds": 0.010742041000412428,
+          "createWaitSeconds": 0.09254489399972954,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_58fb4cc785a371a07174",
+          "diskCopyCallSeconds": 0.013023383000472677,
+          "diskCopyReadySeconds": 0.01561098199999833,
+          "createWaitSeconds": 0.17491235200031952,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 2048,
+        "counter": 8,
+        "stateHash": "5631bc9dce12fa04aa616c2ae029186514265a0dd2ca6e2f4a18f3da79f30ea1",
+        "tapeHash": "cd66b4588428a7fc47fe90807bcd35ed14884e296d28f3cd2bb35d2c33700141"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 2048,
+        "counter": 10,
+        "stateHash": "5631bc9dce12fa04aa616c2ae029186514265a0dd2ca6e2f4a18f3da79f30ea1",
+        "tapeHash": "cd66b4588428a7fc47fe90807bcd35ed14884e296d28f3cd2bb35d2c33700141"
+      },
+      "a": {
+        "seed": 2048,
+        "treatment": 1,
+        "stateHash": "5631bc9dce12fa04aa616c2ae029186514265a0dd2ca6e2f4a18f3da79f30ea1",
+        "tapeHash": "cd66b4588428a7fc47fe90807bcd35ed14884e296d28f3cd2bb35d2c33700141",
+        "counter": 13,
+        "pnl": 195.34199804985394,
+        "approved": 63,
+        "rejected": 177,
+        "finalStateHash": "e342e1c0e21b70f0829bd14de1e6d53a6e496e8b8c3ff90207dbce5cd55d162d"
+      },
+      "b": {
+        "seed": 2048,
+        "treatment": 1.6,
+        "stateHash": "5631bc9dce12fa04aa616c2ae029186514265a0dd2ca6e2f4a18f3da79f30ea1",
+        "tapeHash": "cd66b4588428a7fc47fe90807bcd35ed14884e296d28f3cd2bb35d2c33700141",
+        "counter": 13,
+        "pnl": 156.32488663956468,
+        "approved": 69,
+        "rejected": 171,
+        "finalStateHash": "6e25f1570161088af482f5643a04feeace4b1822bf66bc57ad167ee7a7555e17"
+      },
+      "difference": -39.01711141028926,
+      "elapsedSeconds": 2.9146597159997327
+    },
+    {
+      "index": 9,
+      "seed": 2179,
+      "point": "pnt_8b75c72e300c319fc70b",
+      "captureCallSeconds": 0.012431723999725364,
+      "pointReadySeconds": 0.2151733470000181,
+      "seeded": {
+        "ok": true,
+        "seed": 2179,
+        "counter": 0,
+        "stateHash": "7e28d1f4841267f9b02868b9da906ea5db7867f2059f9d02274ff6521e6df27d",
+        "tapeHash": "719334857054541d4c1755be2809feb47182c313949babe350c601eda41ca5c8"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_f54e808ef533c61cfd80",
+          "diskCopyCallSeconds": 0.012919388999762305,
+          "diskCopyReadySeconds": 0.007076298999891151,
+          "createWaitSeconds": 0.10135883099974308,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_457211554b1f4ffed79e",
+          "diskCopyCallSeconds": 0.01487678900048195,
+          "diskCopyReadySeconds": 0.00946975500028202,
+          "createWaitSeconds": 0.13035030999981245,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 2179,
+        "counter": 4,
+        "stateHash": "7e28d1f4841267f9b02868b9da906ea5db7867f2059f9d02274ff6521e6df27d",
+        "tapeHash": "719334857054541d4c1755be2809feb47182c313949babe350c601eda41ca5c8"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 2179,
+        "counter": 7,
+        "stateHash": "7e28d1f4841267f9b02868b9da906ea5db7867f2059f9d02274ff6521e6df27d",
+        "tapeHash": "719334857054541d4c1755be2809feb47182c313949babe350c601eda41ca5c8"
+      },
+      "a": {
+        "seed": 2179,
+        "treatment": 1,
+        "stateHash": "7e28d1f4841267f9b02868b9da906ea5db7867f2059f9d02274ff6521e6df27d",
+        "tapeHash": "719334857054541d4c1755be2809feb47182c313949babe350c601eda41ca5c8",
+        "counter": 9,
+        "pnl": -1186.155528872544,
+        "approved": 52,
+        "rejected": 188,
+        "finalStateHash": "899fcb94a35edbbc54ca2b541ed67f4849398ee993513b00eeab979ee62c0e18"
+      },
+      "b": {
+        "seed": 2179,
+        "treatment": 1.6,
+        "stateHash": "7e28d1f4841267f9b02868b9da906ea5db7867f2059f9d02274ff6521e6df27d",
+        "tapeHash": "719334857054541d4c1755be2809feb47182c313949babe350c601eda41ca5c8",
+        "counter": 10,
+        "pnl": -521.1352930393103,
+        "approved": 73,
+        "rejected": 167,
+        "finalStateHash": "567336a7fff3c710ac3f545ee79a7b7c1b8e897d14b5ff83e09b30fe6c5667b6"
+      },
+      "difference": 665.0202358332336,
+      "elapsedSeconds": 2.8314412079998874
+    },
+    {
+      "index": 10,
+      "seed": 2310,
+      "point": "pnt_d51718885ad0308f23f4",
+      "captureCallSeconds": 0.011331429000165372,
+      "pointReadySeconds": 0.21191767499931302,
+      "seeded": {
+        "ok": true,
+        "seed": 2310,
+        "counter": 0,
+        "stateHash": "5560d691d2cccc4a9bcbafb3e62d59ce35a04f445afb60a4741cd4b7af6bfe34",
+        "tapeHash": "b128762ea24ce244e28a50c9ed05964697468519ff8cdd90c9243ec883506895"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_0a269b1344103a8e6b4d",
+          "diskCopyCallSeconds": 0.010020267000072636,
+          "diskCopyReadySeconds": 0.004536127000392298,
+          "createWaitSeconds": 0.0839454389997627,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_118544466b00c1ddd8c5",
+          "diskCopyCallSeconds": 0.01255319700067048,
+          "diskCopyReadySeconds": 0.009872581999843533,
+          "createWaitSeconds": 0.14877388200056885,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 2310,
+        "counter": 6,
+        "stateHash": "5560d691d2cccc4a9bcbafb3e62d59ce35a04f445afb60a4741cd4b7af6bfe34",
+        "tapeHash": "b128762ea24ce244e28a50c9ed05964697468519ff8cdd90c9243ec883506895"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 2310,
+        "counter": 9,
+        "stateHash": "5560d691d2cccc4a9bcbafb3e62d59ce35a04f445afb60a4741cd4b7af6bfe34",
+        "tapeHash": "b128762ea24ce244e28a50c9ed05964697468519ff8cdd90c9243ec883506895"
+      },
+      "a": {
+        "seed": 2310,
+        "treatment": 1,
+        "stateHash": "5560d691d2cccc4a9bcbafb3e62d59ce35a04f445afb60a4741cd4b7af6bfe34",
+        "tapeHash": "b128762ea24ce244e28a50c9ed05964697468519ff8cdd90c9243ec883506895",
+        "counter": 10,
+        "pnl": -91.23488809105737,
+        "approved": 50,
+        "rejected": 190,
+        "finalStateHash": "94701139897129b7103d6162f1448bd0c35e7bdeced2433dea96c57462d31ef2"
+      },
+      "b": {
+        "seed": 2310,
+        "treatment": 1.6,
+        "stateHash": "5560d691d2cccc4a9bcbafb3e62d59ce35a04f445afb60a4741cd4b7af6bfe34",
+        "tapeHash": "b128762ea24ce244e28a50c9ed05964697468519ff8cdd90c9243ec883506895",
+        "counter": 11,
+        "pnl": 1131.8537658510922,
+        "approved": 58,
+        "rejected": 182,
+        "finalStateHash": "8fc12c215094b4c84c944a189865c534e68bf9f5541b3dcaa6df8c9d04dc8dc0"
+      },
+      "difference": 1223.0886539421497,
+      "elapsedSeconds": 2.3726985500006776
+    },
+    {
+      "index": 11,
+      "seed": 2441,
+      "point": "pnt_102452450a939fd1dad6",
+      "captureCallSeconds": 0.013956753999991633,
+      "pointReadySeconds": 0.212549437999769,
+      "seeded": {
+        "ok": true,
+        "seed": 2441,
+        "counter": 0,
+        "stateHash": "bd21aab2ad9dada57d2b8bdc34f21e27e3685152990bd947911aa72b57c7eb56",
+        "tapeHash": "91305d92913b6afbb0155199147b60d91e75031b4f426db276e3afefc5a9b16c"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_763e40200626c76db618",
+          "diskCopyCallSeconds": 0.007989596999323112,
+          "diskCopyReadySeconds": 0.005919348999668728,
+          "createWaitSeconds": 0.0994884980000279,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_b210aed3e6592ed0b74e",
+          "diskCopyCallSeconds": 0.013680174000000989,
+          "diskCopyReadySeconds": 0.010854575999474037,
+          "createWaitSeconds": 0.12632910699994682,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 2441,
+        "counter": 7,
+        "stateHash": "bd21aab2ad9dada57d2b8bdc34f21e27e3685152990bd947911aa72b57c7eb56",
+        "tapeHash": "91305d92913b6afbb0155199147b60d91e75031b4f426db276e3afefc5a9b16c"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 2441,
+        "counter": 11,
+        "stateHash": "bd21aab2ad9dada57d2b8bdc34f21e27e3685152990bd947911aa72b57c7eb56",
+        "tapeHash": "91305d92913b6afbb0155199147b60d91e75031b4f426db276e3afefc5a9b16c"
+      },
+      "a": {
+        "seed": 2441,
+        "treatment": 1,
+        "stateHash": "bd21aab2ad9dada57d2b8bdc34f21e27e3685152990bd947911aa72b57c7eb56",
+        "tapeHash": "91305d92913b6afbb0155199147b60d91e75031b4f426db276e3afefc5a9b16c",
+        "counter": 12,
+        "pnl": 450.90358113166553,
+        "approved": 60,
+        "rejected": 180,
+        "finalStateHash": "2d11ae81e6e1800269f5f28cf8a1b740835551abc0cab832cedcab2570b71e1b"
+      },
+      "b": {
+        "seed": 2441,
+        "treatment": 1.6,
+        "stateHash": "bd21aab2ad9dada57d2b8bdc34f21e27e3685152990bd947911aa72b57c7eb56",
+        "tapeHash": "91305d92913b6afbb0155199147b60d91e75031b4f426db276e3afefc5a9b16c",
+        "counter": 14,
+        "pnl": 127.00533242887852,
+        "approved": 70,
+        "rejected": 170,
+        "finalStateHash": "d73410add4dff3225a8061b89c5c065aeb3cba0e0441d732b7d57a1fbd9101eb"
+      },
+      "difference": -323.898248702787,
+      "elapsedSeconds": 2.5785989819996757
+    },
+    {
+      "index": 12,
+      "seed": 2572,
+      "point": "pnt_bdb1b2154fe60be919e5",
+      "captureCallSeconds": 0.010794768000778276,
+      "pointReadySeconds": 0.21110176199999842,
+      "seeded": {
+        "ok": true,
+        "seed": 2572,
+        "counter": 0,
+        "stateHash": "aa5e24560b3743544710d72e6e0f94753f1556d2e19e26ebea9b9845e022cd1f",
+        "tapeHash": "ab6d1cf8cc04245d74a7cd9e504ebc1bc92252c4f957c9393137fa25e1db1c45"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_60b508e56c9d3d9281f3",
+          "diskCopyCallSeconds": 0.012929445999361633,
+          "diskCopyReadySeconds": 0.00434145899998839,
+          "createWaitSeconds": 0.09160794800027361,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_35eb4ea624359ec36332",
+          "diskCopyCallSeconds": 0.01142938500015589,
+          "diskCopyReadySeconds": 0.007459690999894519,
+          "createWaitSeconds": 0.1311572309996336,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 2572,
+        "counter": 7,
+        "stateHash": "aa5e24560b3743544710d72e6e0f94753f1556d2e19e26ebea9b9845e022cd1f",
+        "tapeHash": "ab6d1cf8cc04245d74a7cd9e504ebc1bc92252c4f957c9393137fa25e1db1c45"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 2572,
+        "counter": 10,
+        "stateHash": "aa5e24560b3743544710d72e6e0f94753f1556d2e19e26ebea9b9845e022cd1f",
+        "tapeHash": "ab6d1cf8cc04245d74a7cd9e504ebc1bc92252c4f957c9393137fa25e1db1c45"
+      },
+      "a": {
+        "seed": 2572,
+        "treatment": 1,
+        "stateHash": "aa5e24560b3743544710d72e6e0f94753f1556d2e19e26ebea9b9845e022cd1f",
+        "tapeHash": "ab6d1cf8cc04245d74a7cd9e504ebc1bc92252c4f957c9393137fa25e1db1c45",
+        "counter": 11,
+        "pnl": 1640.0434264970074,
+        "approved": 47,
+        "rejected": 193,
+        "finalStateHash": "a95a8c3d3e3798077fe266e2510bf7069cd11431bd45876af9974290286628f7"
+      },
+      "b": {
+        "seed": 2572,
+        "treatment": 1.6,
+        "stateHash": "aa5e24560b3743544710d72e6e0f94753f1556d2e19e26ebea9b9845e022cd1f",
+        "tapeHash": "ab6d1cf8cc04245d74a7cd9e504ebc1bc92252c4f957c9393137fa25e1db1c45",
+        "counter": 12,
+        "pnl": 2046.0235403366073,
+        "approved": 59,
+        "rejected": 181,
+        "finalStateHash": "29e2e8fce08694d02755a87b99b9c3f0d0e8abb870bbc0b443ddbcb4ca0061f0"
+      },
+      "difference": 405.9801138395999,
+      "elapsedSeconds": 2.4745592700001
+    },
+    {
+      "index": 13,
+      "seed": 2703,
+      "point": "pnt_17518ecdb28e94a37abc",
+      "captureCallSeconds": 0.009980779000215989,
+      "pointReadySeconds": 0.21400753099987924,
+      "seeded": {
+        "ok": true,
+        "seed": 2703,
+        "counter": 0,
+        "stateHash": "bd4c240684b8cbbc31149f49ae02f5affe1820e9441f5a072809d23ad04e328e",
+        "tapeHash": "03025258bf1d7532927e8893d4c4a299a9227ada4850063db6a2394b5dbf98b5"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_f8a341ba4e75ac8d0e53",
+          "diskCopyCallSeconds": 0.008536267000636144,
+          "diskCopyReadySeconds": 0.0074979560004067025,
+          "createWaitSeconds": 0.09694869000031758,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_f471828710d015ed0f98",
+          "diskCopyCallSeconds": 0.010712129000239656,
+          "diskCopyReadySeconds": 0.008558709999306302,
+          "createWaitSeconds": 0.12240029900021909,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 2703,
+        "counter": 7,
+        "stateHash": "bd4c240684b8cbbc31149f49ae02f5affe1820e9441f5a072809d23ad04e328e",
+        "tapeHash": "03025258bf1d7532927e8893d4c4a299a9227ada4850063db6a2394b5dbf98b5"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 2703,
+        "counter": 10,
+        "stateHash": "bd4c240684b8cbbc31149f49ae02f5affe1820e9441f5a072809d23ad04e328e",
+        "tapeHash": "03025258bf1d7532927e8893d4c4a299a9227ada4850063db6a2394b5dbf98b5"
+      },
+      "a": {
+        "seed": 2703,
+        "treatment": 1,
+        "stateHash": "bd4c240684b8cbbc31149f49ae02f5affe1820e9441f5a072809d23ad04e328e",
+        "tapeHash": "03025258bf1d7532927e8893d4c4a299a9227ada4850063db6a2394b5dbf98b5",
+        "counter": 13,
+        "pnl": 2779.840983672494,
+        "approved": 57,
+        "rejected": 183,
+        "finalStateHash": "878c56b5ed022e08c892b123dc2382fec26b357aea3535a8db0a99152ebd400c"
+      },
+      "b": {
+        "seed": 2703,
+        "treatment": 1.6,
+        "stateHash": "bd4c240684b8cbbc31149f49ae02f5affe1820e9441f5a072809d23ad04e328e",
+        "tapeHash": "03025258bf1d7532927e8893d4c4a299a9227ada4850063db6a2394b5dbf98b5",
+        "counter": 13,
+        "pnl": 3277.041838570829,
+        "approved": 72,
+        "rejected": 168,
+        "finalStateHash": "b7f9b046d49a2a1023f4b65f2899b0e172c6f2357b72d20513f43231082c626d"
+      },
+      "difference": 497.2008548983349,
+      "elapsedSeconds": 2.510848683000404
+    },
+    {
+      "index": 14,
+      "seed": 2834,
+      "point": "pnt_225f6a82759f3efee3a5",
+      "captureCallSeconds": 0.012017207000099006,
+      "pointReadySeconds": 0.21224158499990153,
+      "seeded": {
+        "ok": true,
+        "seed": 2834,
+        "counter": 0,
+        "stateHash": "53bfff5d64318b281873a7b6816657d67f1e21c80a5ef35a4d9b78b6903de12f",
+        "tapeHash": "a5d66f2bc18349fbe3045e5a68b4c6d2cae7aaa6ee0bbde7db96308f7a02429e"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_798aa9e5701e7ba7e3bd",
+          "diskCopyCallSeconds": 0.00786339800015412,
+          "diskCopyReadySeconds": 0.005290080000122543,
+          "createWaitSeconds": 0.08350797700040857,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_8516fb4401b461479376",
+          "diskCopyCallSeconds": 0.009640891999879386,
+          "diskCopyReadySeconds": 0.006833557000391011,
+          "createWaitSeconds": 0.12191168499975902,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 2834,
+        "counter": 8,
+        "stateHash": "53bfff5d64318b281873a7b6816657d67f1e21c80a5ef35a4d9b78b6903de12f",
+        "tapeHash": "a5d66f2bc18349fbe3045e5a68b4c6d2cae7aaa6ee0bbde7db96308f7a02429e"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 2834,
+        "counter": 11,
+        "stateHash": "53bfff5d64318b281873a7b6816657d67f1e21c80a5ef35a4d9b78b6903de12f",
+        "tapeHash": "a5d66f2bc18349fbe3045e5a68b4c6d2cae7aaa6ee0bbde7db96308f7a02429e"
+      },
+      "a": {
+        "seed": 2834,
+        "treatment": 1,
+        "stateHash": "53bfff5d64318b281873a7b6816657d67f1e21c80a5ef35a4d9b78b6903de12f",
+        "tapeHash": "a5d66f2bc18349fbe3045e5a68b4c6d2cae7aaa6ee0bbde7db96308f7a02429e",
+        "counter": 13,
+        "pnl": 1898.5566222476873,
+        "approved": 47,
+        "rejected": 193,
+        "finalStateHash": "c25e060b113821b519188a5072b5df9268b8dd31f13fd23dc6f6b99d4838f204"
+      },
+      "b": {
+        "seed": 2834,
+        "treatment": 1.6,
+        "stateHash": "53bfff5d64318b281873a7b6816657d67f1e21c80a5ef35a4d9b78b6903de12f",
+        "tapeHash": "a5d66f2bc18349fbe3045e5a68b4c6d2cae7aaa6ee0bbde7db96308f7a02429e",
+        "counter": 15,
+        "pnl": 2283.897210760428,
+        "approved": 75,
+        "rejected": 165,
+        "finalStateHash": "d6d2ac7bdb7a34c23b07c3833d5fc10728fdd0dbc713b51fcba27ba553a198ed"
+      },
+      "difference": 385.34058851274085,
+      "elapsedSeconds": 2.7461476180005775
+    },
+    {
+      "index": 15,
+      "seed": 2965,
+      "point": "pnt_617a375d870fa10cf6e9",
+      "captureCallSeconds": 0.010592180999992706,
+      "pointReadySeconds": 0.21297773900005268,
+      "seeded": {
+        "ok": true,
+        "seed": 2965,
+        "counter": 0,
+        "stateHash": "e941add50f5f6fde5d8bcd20d921a0b000b7f31b2b1651a08474d7c434947d6f",
+        "tapeHash": "7e870064cef5c896677a76c48ab0998ffbcc9e513802ab4f726b633c9e3376ca"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_f258f55e314ee480367a",
+          "diskCopyCallSeconds": 0.007072540000081062,
+          "diskCopyReadySeconds": 0.005150574000253982,
+          "createWaitSeconds": 0.07732964199931303,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_b109310e54042b34ed7f",
+          "diskCopyCallSeconds": 0.00929892999920412,
+          "diskCopyReadySeconds": 0.005834649999997055,
+          "createWaitSeconds": 0.10970505099976435,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 2965,
+        "counter": 4,
+        "stateHash": "e941add50f5f6fde5d8bcd20d921a0b000b7f31b2b1651a08474d7c434947d6f",
+        "tapeHash": "7e870064cef5c896677a76c48ab0998ffbcc9e513802ab4f726b633c9e3376ca"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 2965,
+        "counter": 7,
+        "stateHash": "e941add50f5f6fde5d8bcd20d921a0b000b7f31b2b1651a08474d7c434947d6f",
+        "tapeHash": "7e870064cef5c896677a76c48ab0998ffbcc9e513802ab4f726b633c9e3376ca"
+      },
+      "a": {
+        "seed": 2965,
+        "treatment": 1,
+        "stateHash": "e941add50f5f6fde5d8bcd20d921a0b000b7f31b2b1651a08474d7c434947d6f",
+        "tapeHash": "7e870064cef5c896677a76c48ab0998ffbcc9e513802ab4f726b633c9e3376ca",
+        "counter": 8,
+        "pnl": 548.0763242249715,
+        "approved": 40,
+        "rejected": 200,
+        "finalStateHash": "396875061b40c0945e1649d7a464107fab4548ae107723eb3012e0ce1a2b73f3"
+      },
+      "b": {
+        "seed": 2965,
+        "treatment": 1.6,
+        "stateHash": "e941add50f5f6fde5d8bcd20d921a0b000b7f31b2b1651a08474d7c434947d6f",
+        "tapeHash": "7e870064cef5c896677a76c48ab0998ffbcc9e513802ab4f726b633c9e3376ca",
+        "counter": 9,
+        "pnl": 803.7125243649386,
+        "approved": 61,
+        "rejected": 179,
+        "finalStateHash": "8e3ae50c9f0ef0b7015176bd243fd0054ca21d7e38e244848967612210db2556"
+      },
+      "difference": 255.63620013996717,
+      "elapsedSeconds": 2.3107351429998744
+    },
+    {
+      "index": 16,
+      "seed": 3096,
+      "point": "pnt_ab139269123390af91cb",
+      "captureCallSeconds": 0.007542468999417906,
+      "pointReadySeconds": 0.21184309700038284,
+      "seeded": {
+        "ok": true,
+        "seed": 3096,
+        "counter": 0,
+        "stateHash": "9bcd2bd7a13e518dd227a4d8bd98d4bee6ad29d879989cef16956b6eb168524c",
+        "tapeHash": "28c42d9e7d8c078aecefdf14775626af2dd8c61f6c36902ca125708bda4bbf8c"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_ef4f5f4464efd1230b74",
+          "diskCopyCallSeconds": 0.008938070999647607,
+          "diskCopyReadySeconds": 0.006410200000573241,
+          "createWaitSeconds": 0.08261663299981592,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_371062befa36ee3b7f30",
+          "diskCopyCallSeconds": 0.009000220999951125,
+          "diskCopyReadySeconds": 0.006649046999882557,
+          "createWaitSeconds": 0.0985753429995384,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 3096,
+        "counter": 7,
+        "stateHash": "9bcd2bd7a13e518dd227a4d8bd98d4bee6ad29d879989cef16956b6eb168524c",
+        "tapeHash": "28c42d9e7d8c078aecefdf14775626af2dd8c61f6c36902ca125708bda4bbf8c"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 3096,
+        "counter": 11,
+        "stateHash": "9bcd2bd7a13e518dd227a4d8bd98d4bee6ad29d879989cef16956b6eb168524c",
+        "tapeHash": "28c42d9e7d8c078aecefdf14775626af2dd8c61f6c36902ca125708bda4bbf8c"
+      },
+      "a": {
+        "seed": 3096,
+        "treatment": 1,
+        "stateHash": "9bcd2bd7a13e518dd227a4d8bd98d4bee6ad29d879989cef16956b6eb168524c",
+        "tapeHash": "28c42d9e7d8c078aecefdf14775626af2dd8c61f6c36902ca125708bda4bbf8c",
+        "counter": 12,
+        "pnl": 2120.7984676161764,
+        "approved": 48,
+        "rejected": 192,
+        "finalStateHash": "33ee8e9ccb18c86fdaa39ff274332ad6a6c5b9c1baef9c8c728f26cc3389d950"
+      },
+      "b": {
+        "seed": 3096,
+        "treatment": 1.6,
+        "stateHash": "9bcd2bd7a13e518dd227a4d8bd98d4bee6ad29d879989cef16956b6eb168524c",
+        "tapeHash": "28c42d9e7d8c078aecefdf14775626af2dd8c61f6c36902ca125708bda4bbf8c",
+        "counter": 14,
+        "pnl": 2363.416202059495,
+        "approved": 60,
+        "rejected": 180,
+        "finalStateHash": "af51709579617fb9b1c17ecb595df5a37f8e0d4abba6844ec0f1d51128340e97"
+      },
+      "difference": 242.61773444331857,
+      "elapsedSeconds": 2.663694226000189
+    },
+    {
+      "index": 17,
+      "seed": 3227,
+      "point": "pnt_0c0f7e063ba217422b0a",
+      "captureCallSeconds": 0.012700770000265038,
+      "pointReadySeconds": 0.2145200400000249,
+      "seeded": {
+        "ok": true,
+        "seed": 3227,
+        "counter": 0,
+        "stateHash": "07e5973e7b29ad122a4476561382ba4411628d05823a1c1ef66fa60a17b0bdf2",
+        "tapeHash": "d0247e8301c0501c81eb1571bed3dfba3a8873bc443c13d130a49fffdb83de91"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_3d04a9c231d13a043d41",
+          "diskCopyCallSeconds": 0.012445215999832726,
+          "diskCopyReadySeconds": 0.011986542999693484,
+          "createWaitSeconds": 0.1068544469999324,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_cc65116a6216536a58ea",
+          "diskCopyCallSeconds": 0.011642589999610209,
+          "diskCopyReadySeconds": 0.02523487100006605,
+          "createWaitSeconds": 0.16934755399961432,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 3227,
+        "counter": 6,
+        "stateHash": "07e5973e7b29ad122a4476561382ba4411628d05823a1c1ef66fa60a17b0bdf2",
+        "tapeHash": "d0247e8301c0501c81eb1571bed3dfba3a8873bc443c13d130a49fffdb83de91"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 3227,
+        "counter": 9,
+        "stateHash": "07e5973e7b29ad122a4476561382ba4411628d05823a1c1ef66fa60a17b0bdf2",
+        "tapeHash": "d0247e8301c0501c81eb1571bed3dfba3a8873bc443c13d130a49fffdb83de91"
+      },
+      "a": {
+        "seed": 3227,
+        "treatment": 1,
+        "stateHash": "07e5973e7b29ad122a4476561382ba4411628d05823a1c1ef66fa60a17b0bdf2",
+        "tapeHash": "d0247e8301c0501c81eb1571bed3dfba3a8873bc443c13d130a49fffdb83de91",
+        "counter": 11,
+        "pnl": 321.7498380205018,
+        "approved": 55,
+        "rejected": 185,
+        "finalStateHash": "07068b363582c9a68c94c3ecf8f635be9a3dfbe6a7a91796876ae971b6c02cde"
+      },
+      "b": {
+        "seed": 3227,
+        "treatment": 1.6,
+        "stateHash": "07e5973e7b29ad122a4476561382ba4411628d05823a1c1ef66fa60a17b0bdf2",
+        "tapeHash": "d0247e8301c0501c81eb1571bed3dfba3a8873bc443c13d130a49fffdb83de91",
+        "counter": 12,
+        "pnl": 712.5569764034568,
+        "approved": 66,
+        "rejected": 174,
+        "finalStateHash": "65ffe696fe932a72d3193207ffe40e8c4183299f352dc7a028131daa856bd8f0"
+      },
+      "difference": 390.80713838295503,
+      "elapsedSeconds": 2.9195155040006284
+    },
+    {
+      "index": 18,
+      "seed": 3358,
+      "point": "pnt_1812ad4365e86880bde6",
+      "captureCallSeconds": 0.008098999000139884,
+      "pointReadySeconds": 0.21132397200017294,
+      "seeded": {
+        "ok": true,
+        "seed": 3358,
+        "counter": 0,
+        "stateHash": "e9054a4d4ae1ba999e02494806bdca3f84d6c73954e66c61f14e9f7812c88e62",
+        "tapeHash": "9dbe3697109b50d9485e4a6c8ba0f6b3d2745e6e40c215986ccf4b29f84ba004"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_d60e66f777a25bc48bd1",
+          "diskCopyCallSeconds": 0.013135158000295633,
+          "diskCopyReadySeconds": 0.005582194999988133,
+          "createWaitSeconds": 0.10029295699951035,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_b6ac3bce2d48a5350959",
+          "diskCopyCallSeconds": 0.012656156000048213,
+          "diskCopyReadySeconds": 0.008559384999898612,
+          "createWaitSeconds": 0.1206414299995231,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 3358,
+        "counter": 8,
+        "stateHash": "e9054a4d4ae1ba999e02494806bdca3f84d6c73954e66c61f14e9f7812c88e62",
+        "tapeHash": "9dbe3697109b50d9485e4a6c8ba0f6b3d2745e6e40c215986ccf4b29f84ba004"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 3358,
+        "counter": 11,
+        "stateHash": "e9054a4d4ae1ba999e02494806bdca3f84d6c73954e66c61f14e9f7812c88e62",
+        "tapeHash": "9dbe3697109b50d9485e4a6c8ba0f6b3d2745e6e40c215986ccf4b29f84ba004"
+      },
+      "a": {
+        "seed": 3358,
+        "treatment": 1,
+        "stateHash": "e9054a4d4ae1ba999e02494806bdca3f84d6c73954e66c61f14e9f7812c88e62",
+        "tapeHash": "9dbe3697109b50d9485e4a6c8ba0f6b3d2745e6e40c215986ccf4b29f84ba004",
+        "counter": 13,
+        "pnl": -1123.480056975894,
+        "approved": 47,
+        "rejected": 193,
+        "finalStateHash": "09856552fa21c1227e88d766b287412c4a3bc8a6a9b58b7f9cbbfd54ed71f622"
+      },
+      "b": {
+        "seed": 3358,
+        "treatment": 1.6,
+        "stateHash": "e9054a4d4ae1ba999e02494806bdca3f84d6c73954e66c61f14e9f7812c88e62",
+        "tapeHash": "9dbe3697109b50d9485e4a6c8ba0f6b3d2745e6e40c215986ccf4b29f84ba004",
+        "counter": 14,
+        "pnl": 627.7987905324628,
+        "approved": 68,
+        "rejected": 172,
+        "finalStateHash": "aac72921e56371b21d1d8dad0ac6773491c0958e158c67c3d8cea4c2f24b3a19"
+      },
+      "difference": 1751.2788475083569,
+      "elapsedSeconds": 2.7840848350006127
+    },
+    {
+      "index": 19,
+      "seed": 3489,
+      "point": "pnt_f2e92af744fab2a319eb",
+      "captureCallSeconds": 0.00891263900030026,
+      "pointReadySeconds": 0.21416053700068005,
+      "seeded": {
+        "ok": true,
+        "seed": 3489,
+        "counter": 0,
+        "stateHash": "605d36d3e6ef8a33a625a45b1a539f79d118eb4b889cd2e4acaecb256c073a24",
+        "tapeHash": "b366fa2140d986570c5ec1239c2450e90640e9d98b491b5a547cccd08a531877"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_a9be911eca47b397a1df",
+          "diskCopyCallSeconds": 0.011611083999923721,
+          "diskCopyReadySeconds": 0.00841233499977534,
+          "createWaitSeconds": 0.08494795099977637,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_8b15a6a914de00ca8efa",
+          "diskCopyCallSeconds": 0.01624338399960834,
+          "diskCopyReadySeconds": 0.00863006600047811,
+          "createWaitSeconds": 0.14140837400009332,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 3489,
+        "counter": 9,
+        "stateHash": "605d36d3e6ef8a33a625a45b1a539f79d118eb4b889cd2e4acaecb256c073a24",
+        "tapeHash": "b366fa2140d986570c5ec1239c2450e90640e9d98b491b5a547cccd08a531877"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 3489,
+        "counter": 12,
+        "stateHash": "605d36d3e6ef8a33a625a45b1a539f79d118eb4b889cd2e4acaecb256c073a24",
+        "tapeHash": "b366fa2140d986570c5ec1239c2450e90640e9d98b491b5a547cccd08a531877"
+      },
+      "a": {
+        "seed": 3489,
+        "treatment": 1,
+        "stateHash": "605d36d3e6ef8a33a625a45b1a539f79d118eb4b889cd2e4acaecb256c073a24",
+        "tapeHash": "b366fa2140d986570c5ec1239c2450e90640e9d98b491b5a547cccd08a531877",
+        "counter": 15,
+        "pnl": -1354.8885740243713,
+        "approved": 67,
+        "rejected": 173,
+        "finalStateHash": "4232c0477872ce8dbd0eae9b4f903c96d60a4e771b4791fb3b3d8a0cb5398629"
+      },
+      "b": {
+        "seed": 3489,
+        "treatment": 1.6,
+        "stateHash": "605d36d3e6ef8a33a625a45b1a539f79d118eb4b889cd2e4acaecb256c073a24",
+        "tapeHash": "b366fa2140d986570c5ec1239c2450e90640e9d98b491b5a547cccd08a531877",
+        "counter": 15,
+        "pnl": -1034.8207198302491,
+        "approved": 68,
+        "rejected": 172,
+        "finalStateHash": "5fcc4b3bd76be16674116fa4a6123addaa0726c2951195c4a0f6d30c6438dbb7"
+      },
+      "difference": 320.0678541941222,
+      "elapsedSeconds": 2.901898916000391
+    },
+    {
+      "index": 20,
+      "seed": 3620,
+      "point": "pnt_ed86b447a265e23daf50",
+      "captureCallSeconds": 0.008508795999659924,
+      "pointReadySeconds": 0.2102144689997658,
+      "seeded": {
+        "ok": true,
+        "seed": 3620,
+        "counter": 0,
+        "stateHash": "f9ca6e7fee2bd6228a648652584977db18d1ed33f3cdc9c80f7e2255a3720b4d",
+        "tapeHash": "aa8963931e192eaa25ceadd1248d9553756a570c63a577b733fca4ad925b15e6"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_a0bab34143c83c8157dd",
+          "diskCopyCallSeconds": 0.006611622000491479,
+          "diskCopyReadySeconds": 0.004295621999517607,
+          "createWaitSeconds": 0.10063904100024956,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_63b98874e8ba0ff89e3b",
+          "diskCopyCallSeconds": 0.01428168500024185,
+          "diskCopyReadySeconds": 0.006455464999817195,
+          "createWaitSeconds": 0.12384539400045469,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 3620,
+        "counter": 8,
+        "stateHash": "f9ca6e7fee2bd6228a648652584977db18d1ed33f3cdc9c80f7e2255a3720b4d",
+        "tapeHash": "aa8963931e192eaa25ceadd1248d9553756a570c63a577b733fca4ad925b15e6"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 3620,
+        "counter": 13,
+        "stateHash": "f9ca6e7fee2bd6228a648652584977db18d1ed33f3cdc9c80f7e2255a3720b4d",
+        "tapeHash": "aa8963931e192eaa25ceadd1248d9553756a570c63a577b733fca4ad925b15e6"
+      },
+      "a": {
+        "seed": 3620,
+        "treatment": 1,
+        "stateHash": "f9ca6e7fee2bd6228a648652584977db18d1ed33f3cdc9c80f7e2255a3720b4d",
+        "tapeHash": "aa8963931e192eaa25ceadd1248d9553756a570c63a577b733fca4ad925b15e6",
+        "counter": 14,
+        "pnl": 985.2864236911739,
+        "approved": 50,
+        "rejected": 190,
+        "finalStateHash": "2eaebd2471b94e91ed25f4587694e9621b6551de4c2a5e3297bba077d002ba70"
+      },
+      "b": {
+        "seed": 3620,
+        "treatment": 1.6,
+        "stateHash": "f9ca6e7fee2bd6228a648652584977db18d1ed33f3cdc9c80f7e2255a3720b4d",
+        "tapeHash": "aa8963931e192eaa25ceadd1248d9553756a570c63a577b733fca4ad925b15e6",
+        "counter": 16,
+        "pnl": 1258.0186447303934,
+        "approved": 66,
+        "rejected": 174,
+        "finalStateHash": "6ddccd7117650b3a2074a95558bb1eb8c32133fa4a0fe72e5e72d4842b8b3ff6"
+      },
+      "difference": 272.73222103921944,
+      "elapsedSeconds": 2.901276833999873
+    },
+    {
+      "index": 21,
+      "seed": 3751,
+      "point": "pnt_2a9ef48045da4a107fc5",
+      "captureCallSeconds": 0.008366623000256368,
+      "pointReadySeconds": 0.21846749700034707,
+      "seeded": {
+        "ok": true,
+        "seed": 3751,
+        "counter": 0,
+        "stateHash": "ffe484a7ba98e4b3872ce4faa1b6b57e6c8bd68c39a163318ad971536e410a8b",
+        "tapeHash": "f778586f3aa1709281d5e0ade5ac75de8fb3f1999b6e14248ac76b817c0934d8"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_599847e79e7a503f04bc",
+          "diskCopyCallSeconds": 0.012607406999450177,
+          "diskCopyReadySeconds": 0.005808398999761266,
+          "createWaitSeconds": 0.1133158150005329,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_ad8651743c22a1cade06",
+          "diskCopyCallSeconds": 0.013208347000727372,
+          "diskCopyReadySeconds": 0.008625762000519899,
+          "createWaitSeconds": 0.12812890900022467,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 3751,
+        "counter": 7,
+        "stateHash": "ffe484a7ba98e4b3872ce4faa1b6b57e6c8bd68c39a163318ad971536e410a8b",
+        "tapeHash": "f778586f3aa1709281d5e0ade5ac75de8fb3f1999b6e14248ac76b817c0934d8"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 3751,
+        "counter": 12,
+        "stateHash": "ffe484a7ba98e4b3872ce4faa1b6b57e6c8bd68c39a163318ad971536e410a8b",
+        "tapeHash": "f778586f3aa1709281d5e0ade5ac75de8fb3f1999b6e14248ac76b817c0934d8"
+      },
+      "a": {
+        "seed": 3751,
+        "treatment": 1,
+        "stateHash": "ffe484a7ba98e4b3872ce4faa1b6b57e6c8bd68c39a163318ad971536e410a8b",
+        "tapeHash": "f778586f3aa1709281d5e0ade5ac75de8fb3f1999b6e14248ac76b817c0934d8",
+        "counter": 12,
+        "pnl": 363.10950971938917,
+        "approved": 51,
+        "rejected": 189,
+        "finalStateHash": "d7abb3802399fb01b2b0fd295f20a7a218692e707a7cadec05dad333c5b4e186"
+      },
+      "b": {
+        "seed": 3751,
+        "treatment": 1.6,
+        "stateHash": "ffe484a7ba98e4b3872ce4faa1b6b57e6c8bd68c39a163318ad971536e410a8b",
+        "tapeHash": "f778586f3aa1709281d5e0ade5ac75de8fb3f1999b6e14248ac76b817c0934d8",
+        "counter": 15,
+        "pnl": 723.9891421940873,
+        "approved": 76,
+        "rejected": 164,
+        "finalStateHash": "89bd5e67f2e6b6be165d4779125481f1c3b4a9bc3bf4a14c500ebbdf99c210da"
+      },
+      "difference": 360.87963247469816,
+      "elapsedSeconds": 3.0372947079995356
+    },
+    {
+      "index": 22,
+      "seed": 3882,
+      "point": "pnt_b6932db43998fd6d53c2",
+      "captureCallSeconds": 0.01046208400020987,
+      "pointReadySeconds": 0.21323539700006222,
+      "seeded": {
+        "ok": true,
+        "seed": 3882,
+        "counter": 0,
+        "stateHash": "99dccc87534e43ea48c846325b1eb3a5dcd226ba97865c39f51d556e7437c701",
+        "tapeHash": "0638d1bbdbac5664bd8aa2cdc0f9ddd2bff25bf0b67368af37ba8e73a33bd441"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_bc809543d66e700bf5a4",
+          "diskCopyCallSeconds": 0.007433607000166376,
+          "diskCopyReadySeconds": 0.00996346200008702,
+          "createWaitSeconds": 0.08221218400012731,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_a9823a64a736904c031b",
+          "diskCopyCallSeconds": 0.01079339100033394,
+          "diskCopyReadySeconds": 0.008831880999423447,
+          "createWaitSeconds": 0.14239527699919563,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 3882,
+        "counter": 4,
+        "stateHash": "99dccc87534e43ea48c846325b1eb3a5dcd226ba97865c39f51d556e7437c701",
+        "tapeHash": "0638d1bbdbac5664bd8aa2cdc0f9ddd2bff25bf0b67368af37ba8e73a33bd441"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 3882,
+        "counter": 7,
+        "stateHash": "99dccc87534e43ea48c846325b1eb3a5dcd226ba97865c39f51d556e7437c701",
+        "tapeHash": "0638d1bbdbac5664bd8aa2cdc0f9ddd2bff25bf0b67368af37ba8e73a33bd441"
+      },
+      "a": {
+        "seed": 3882,
+        "treatment": 1,
+        "stateHash": "99dccc87534e43ea48c846325b1eb3a5dcd226ba97865c39f51d556e7437c701",
+        "tapeHash": "0638d1bbdbac5664bd8aa2cdc0f9ddd2bff25bf0b67368af37ba8e73a33bd441",
+        "counter": 8,
+        "pnl": 2682.3216434997703,
+        "approved": 46,
+        "rejected": 194,
+        "finalStateHash": "852c35768b29fd9417ca63d38b1e12ec1d1fb0039a27811aa6991d8fce6315bc"
+      },
+      "b": {
+        "seed": 3882,
+        "treatment": 1.6,
+        "stateHash": "99dccc87534e43ea48c846325b1eb3a5dcd226ba97865c39f51d556e7437c701",
+        "tapeHash": "0638d1bbdbac5664bd8aa2cdc0f9ddd2bff25bf0b67368af37ba8e73a33bd441",
+        "counter": 10,
+        "pnl": 3415.4465853094334,
+        "approved": 65,
+        "rejected": 175,
+        "finalStateHash": "b4d45db98ab74783272af81be717294189d84dda2dee033375cfb9aa95ae351d"
+      },
+      "difference": 733.1249418096631,
+      "elapsedSeconds": 2.4642223700002432
+    },
+    {
+      "index": 23,
+      "seed": 4013,
+      "point": "pnt_826187c6b54daed5a938",
+      "captureCallSeconds": 0.012662340000133554,
+      "pointReadySeconds": 0.2176302999996551,
+      "seeded": {
+        "ok": true,
+        "seed": 4013,
+        "counter": 0,
+        "stateHash": "5df2105633e9c0a60fd61659b5f22b8ae95cf6918e04016710c89715ec09683e",
+        "tapeHash": "4478b4dbfc61412a1d6ed0d2b64c7f5e860e2b9e1006f9779222751a48f097bf"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_efb696cae086c994d60a",
+          "diskCopyCallSeconds": 0.012070908000168856,
+          "diskCopyReadySeconds": 0.009547897000629746,
+          "createWaitSeconds": 0.1258697530001882,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_19a3da129ed064fc7e7c",
+          "diskCopyCallSeconds": 0.011650251999526517,
+          "diskCopyReadySeconds": 0.008645779999824299,
+          "createWaitSeconds": 0.13502648000030604,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 4013,
+        "counter": 8,
+        "stateHash": "5df2105633e9c0a60fd61659b5f22b8ae95cf6918e04016710c89715ec09683e",
+        "tapeHash": "4478b4dbfc61412a1d6ed0d2b64c7f5e860e2b9e1006f9779222751a48f097bf"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 4013,
+        "counter": 12,
+        "stateHash": "5df2105633e9c0a60fd61659b5f22b8ae95cf6918e04016710c89715ec09683e",
+        "tapeHash": "4478b4dbfc61412a1d6ed0d2b64c7f5e860e2b9e1006f9779222751a48f097bf"
+      },
+      "a": {
+        "seed": 4013,
+        "treatment": 1,
+        "stateHash": "5df2105633e9c0a60fd61659b5f22b8ae95cf6918e04016710c89715ec09683e",
+        "tapeHash": "4478b4dbfc61412a1d6ed0d2b64c7f5e860e2b9e1006f9779222751a48f097bf",
+        "counter": 13,
+        "pnl": -440.92709218359977,
+        "approved": 59,
+        "rejected": 181,
+        "finalStateHash": "f0c1cbfc091df2d765338a01dab75a7c498f4140256980c0fe2bfbe846aa20ec"
+      },
+      "b": {
+        "seed": 4013,
+        "treatment": 1.6,
+        "stateHash": "5df2105633e9c0a60fd61659b5f22b8ae95cf6918e04016710c89715ec09683e",
+        "tapeHash": "4478b4dbfc61412a1d6ed0d2b64c7f5e860e2b9e1006f9779222751a48f097bf",
+        "counter": 14,
+        "pnl": -926.924156444176,
+        "approved": 61,
+        "rejected": 179,
+        "finalStateHash": "5dc4ac68fc98ce1adeb0431a09b3bdba3fecf7722c428c21875fc738e95e41a1"
+      },
+      "difference": -485.9970642605762,
+      "elapsedSeconds": 2.9165139999995517
+    },
+    {
+      "index": 24,
+      "seed": 4144,
+      "point": "pnt_6c4858eb1e8be23b8bf7",
+      "captureCallSeconds": 0.013134992999766837,
+      "pointReadySeconds": 0.21160704500016436,
+      "seeded": {
+        "ok": true,
+        "seed": 4144,
+        "counter": 0,
+        "stateHash": "95be70dfc30aa90bd38b3a3c6e4cca72bc5fd8f9a7b54eb0128130837125b0f3",
+        "tapeHash": "81808a821d44ecae2c37b934e81bc319f54bec5cfec0e92257a7746b4f51d991"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_4b4a1deb874cf4e5521b",
+          "diskCopyCallSeconds": 0.007893750000221189,
+          "diskCopyReadySeconds": 0.005425025000477035,
+          "createWaitSeconds": 0.0832408749993192,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_be8f6a3273b1c96e2baf",
+          "diskCopyCallSeconds": 0.011400991999835242,
+          "diskCopyReadySeconds": 0.007738272000096913,
+          "createWaitSeconds": 0.12651709100009612,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 4144,
+        "counter": 7,
+        "stateHash": "95be70dfc30aa90bd38b3a3c6e4cca72bc5fd8f9a7b54eb0128130837125b0f3",
+        "tapeHash": "81808a821d44ecae2c37b934e81bc319f54bec5cfec0e92257a7746b4f51d991"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 4144,
+        "counter": 12,
+        "stateHash": "95be70dfc30aa90bd38b3a3c6e4cca72bc5fd8f9a7b54eb0128130837125b0f3",
+        "tapeHash": "81808a821d44ecae2c37b934e81bc319f54bec5cfec0e92257a7746b4f51d991"
+      },
+      "a": {
+        "seed": 4144,
+        "treatment": 1,
+        "stateHash": "95be70dfc30aa90bd38b3a3c6e4cca72bc5fd8f9a7b54eb0128130837125b0f3",
+        "tapeHash": "81808a821d44ecae2c37b934e81bc319f54bec5cfec0e92257a7746b4f51d991",
+        "counter": 12,
+        "pnl": -323.3637652611054,
+        "approved": 46,
+        "rejected": 194,
+        "finalStateHash": "d5f4ada3ba2f96f0bd776dc5d6420d09b2dd0f2ad7bc9afe42268bce60af1a9e"
+      },
+      "b": {
+        "seed": 4144,
+        "treatment": 1.6,
+        "stateHash": "95be70dfc30aa90bd38b3a3c6e4cca72bc5fd8f9a7b54eb0128130837125b0f3",
+        "tapeHash": "81808a821d44ecae2c37b934e81bc319f54bec5cfec0e92257a7746b4f51d991",
+        "counter": 15,
+        "pnl": 12.673303106565315,
+        "approved": 57,
+        "rejected": 183,
+        "finalStateHash": "86d542c47a0e1b0561e7ec11a6da1738dcba1f4a6ec96f656ccb7c3615a39c78"
+      },
+      "difference": 336.0370683676707,
+      "elapsedSeconds": 2.8102038409997476
+    },
+    {
+      "index": 25,
+      "seed": 4275,
+      "point": "pnt_b66648f0bc8a6f7f7b57",
+      "captureCallSeconds": 0.011052431999814871,
+      "pointReadySeconds": 0.21624001700001827,
+      "seeded": {
+        "ok": true,
+        "seed": 4275,
+        "counter": 0,
+        "stateHash": "7ecc2df9f0772434fe219dbf433fabe07561cb0e034224b27d7c2dab41526f02",
+        "tapeHash": "107d0eb969ae4a9ab73824f3ca199562c43c5dd211382d45425222aeb34f5329"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_8b5f58e3e933594a292f",
+          "diskCopyCallSeconds": 0.013594910999927379,
+          "diskCopyReadySeconds": 0.009167525000520982,
+          "createWaitSeconds": 0.09535053899980994,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_27ce1f3b3476ff3ce75e",
+          "diskCopyCallSeconds": 0.012230491000082111,
+          "diskCopyReadySeconds": 0.010955161999845586,
+          "createWaitSeconds": 0.16019963300004747,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 4275,
+        "counter": 10,
+        "stateHash": "7ecc2df9f0772434fe219dbf433fabe07561cb0e034224b27d7c2dab41526f02",
+        "tapeHash": "107d0eb969ae4a9ab73824f3ca199562c43c5dd211382d45425222aeb34f5329"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 4275,
+        "counter": 13,
+        "stateHash": "7ecc2df9f0772434fe219dbf433fabe07561cb0e034224b27d7c2dab41526f02",
+        "tapeHash": "107d0eb969ae4a9ab73824f3ca199562c43c5dd211382d45425222aeb34f5329"
+      },
+      "a": {
+        "seed": 4275,
+        "treatment": 1,
+        "stateHash": "7ecc2df9f0772434fe219dbf433fabe07561cb0e034224b27d7c2dab41526f02",
+        "tapeHash": "107d0eb969ae4a9ab73824f3ca199562c43c5dd211382d45425222aeb34f5329",
+        "counter": 15,
+        "pnl": 789.8874656903075,
+        "approved": 55,
+        "rejected": 185,
+        "finalStateHash": "036239412db4fe7aeceea78e9029f98a0028b26bc9721c64324a6bf1b862adaf"
+      },
+      "b": {
+        "seed": 4275,
+        "treatment": 1.6,
+        "stateHash": "7ecc2df9f0772434fe219dbf433fabe07561cb0e034224b27d7c2dab41526f02",
+        "tapeHash": "107d0eb969ae4a9ab73824f3ca199562c43c5dd211382d45425222aeb34f5329",
+        "counter": 15,
+        "pnl": 914.1715904162511,
+        "approved": 71,
+        "rejected": 169,
+        "finalStateHash": "99fba773c29b24b7d4fa55cb2f1d7fc4df312e38ed4f5a3499f2c5d807dcc035"
+      },
+      "difference": 124.28412472594357,
+      "elapsedSeconds": 3.0392551360000652
+    },
+    {
+      "index": 26,
+      "seed": 4406,
+      "point": "pnt_28f0d549ac778174154d",
+      "captureCallSeconds": 0.009012685000016063,
+      "pointReadySeconds": 0.21360664700023335,
+      "seeded": {
+        "ok": true,
+        "seed": 4406,
+        "counter": 0,
+        "stateHash": "061ef93f2d6bccfc58bc31e3b6219fd189f5fb2bdc099b37d31e1b815bea32c9",
+        "tapeHash": "2dc4f2e13eb4159426bd1e693694ecce15bf5190282f865ae010fffbfbbfc3a6"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_84a260f0c133760a44c5",
+          "diskCopyCallSeconds": 0.008736790000511974,
+          "diskCopyReadySeconds": 0.008450420999906783,
+          "createWaitSeconds": 0.15002887699938583,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_d2840cde6c52a60e3625",
+          "diskCopyCallSeconds": 0.02135255600023811,
+          "diskCopyReadySeconds": 0.013038346000030288,
+          "createWaitSeconds": 0.1710748750001585,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 4406,
+        "counter": 10,
+        "stateHash": "061ef93f2d6bccfc58bc31e3b6219fd189f5fb2bdc099b37d31e1b815bea32c9",
+        "tapeHash": "2dc4f2e13eb4159426bd1e693694ecce15bf5190282f865ae010fffbfbbfc3a6"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 4406,
+        "counter": 13,
+        "stateHash": "061ef93f2d6bccfc58bc31e3b6219fd189f5fb2bdc099b37d31e1b815bea32c9",
+        "tapeHash": "2dc4f2e13eb4159426bd1e693694ecce15bf5190282f865ae010fffbfbbfc3a6"
+      },
+      "a": {
+        "seed": 4406,
+        "treatment": 1,
+        "stateHash": "061ef93f2d6bccfc58bc31e3b6219fd189f5fb2bdc099b37d31e1b815bea32c9",
+        "tapeHash": "2dc4f2e13eb4159426bd1e693694ecce15bf5190282f865ae010fffbfbbfc3a6",
+        "counter": 15,
+        "pnl": -878.0448697940684,
+        "approved": 67,
+        "rejected": 173,
+        "finalStateHash": "a8c48b727b78cb35f4ffb7ca7d030e302f133d1643ca87ef07540d69f8cd3a80"
+      },
+      "b": {
+        "seed": 4406,
+        "treatment": 1.6,
+        "stateHash": "061ef93f2d6bccfc58bc31e3b6219fd189f5fb2bdc099b37d31e1b815bea32c9",
+        "tapeHash": "2dc4f2e13eb4159426bd1e693694ecce15bf5190282f865ae010fffbfbbfc3a6",
+        "counter": 16,
+        "pnl": -697.1259277225462,
+        "approved": 79,
+        "rejected": 161,
+        "finalStateHash": "2cb4c6cbdaa984398f46cab3b3d54ff389faa39f6b3c006d3b410cdae8072c9b"
+      },
+      "difference": 180.91894207152222,
+      "elapsedSeconds": 3.2064627299996573
+    },
+    {
+      "index": 27,
+      "seed": 4537,
+      "point": "pnt_1f3925196f94ad03c856",
+      "captureCallSeconds": 0.013988678999339754,
+      "pointReadySeconds": 0.22274279199973535,
+      "seeded": {
+        "ok": true,
+        "seed": 4537,
+        "counter": 0,
+        "stateHash": "210d1fac3c7e38792e12002a1cb7e1e415e0cfa98dd60be39178286e324139d9",
+        "tapeHash": "e61b1fa7e0f681c04b76e73fa64c70924f0dd8c0e5e9887191733f0f33facb00"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_fbdb23803ec140bc083c",
+          "diskCopyCallSeconds": 0.010703783000280964,
+          "diskCopyReadySeconds": 0.007606240999848524,
+          "createWaitSeconds": 0.09027544899981876,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_5f07da0eb339c38f0bfb",
+          "diskCopyCallSeconds": 0.013389737000579771,
+          "diskCopyReadySeconds": 0.011121932000605739,
+          "createWaitSeconds": 0.1295795329997418,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 4537,
+        "counter": 10,
+        "stateHash": "210d1fac3c7e38792e12002a1cb7e1e415e0cfa98dd60be39178286e324139d9",
+        "tapeHash": "e61b1fa7e0f681c04b76e73fa64c70924f0dd8c0e5e9887191733f0f33facb00"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 4537,
+        "counter": 12,
+        "stateHash": "210d1fac3c7e38792e12002a1cb7e1e415e0cfa98dd60be39178286e324139d9",
+        "tapeHash": "e61b1fa7e0f681c04b76e73fa64c70924f0dd8c0e5e9887191733f0f33facb00"
+      },
+      "a": {
+        "seed": 4537,
+        "treatment": 1,
+        "stateHash": "210d1fac3c7e38792e12002a1cb7e1e415e0cfa98dd60be39178286e324139d9",
+        "tapeHash": "e61b1fa7e0f681c04b76e73fa64c70924f0dd8c0e5e9887191733f0f33facb00",
+        "counter": 15,
+        "pnl": -96.94720953054792,
+        "approved": 54,
+        "rejected": 186,
+        "finalStateHash": "92cf5e1dbab95c9365592fbf54433566c2007665127f062a25112419723a4483"
+      },
+      "b": {
+        "seed": 4537,
+        "treatment": 1.6,
+        "stateHash": "210d1fac3c7e38792e12002a1cb7e1e415e0cfa98dd60be39178286e324139d9",
+        "tapeHash": "e61b1fa7e0f681c04b76e73fa64c70924f0dd8c0e5e9887191733f0f33facb00",
+        "counter": 15,
+        "pnl": 110.36285298878411,
+        "approved": 65,
+        "rejected": 175,
+        "finalStateHash": "176f5f81699faed84045b5a76c5b693d58f1a7b413ae9cf684bc26261f8c0d30"
+      },
+      "difference": 207.31006251933204,
+      "elapsedSeconds": 3.179579048999585
+    },
+    {
+      "index": 28,
+      "seed": 4668,
+      "point": "pnt_3418f76c52a33dedacef",
+      "captureCallSeconds": 0.009122145000219462,
+      "pointReadySeconds": 0.21686540500013507,
+      "seeded": {
+        "ok": true,
+        "seed": 4668,
+        "counter": 0,
+        "stateHash": "42fcf416155917f97fa26b1e5fea5787f8f8b5c84d6bf24e30f7d8dce90d9742",
+        "tapeHash": "0d3989872afbd65478acc3e00cf71b791ccddc7f067a86df4bfbb811e4807eb2"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_1c4ca902868f34c7f949",
+          "diskCopyCallSeconds": 0.012640711999665655,
+          "diskCopyReadySeconds": 0.004337004000262823,
+          "createWaitSeconds": 0.09531154600063019,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_c00e4b770693b15a8851",
+          "diskCopyCallSeconds": 0.01296156299940776,
+          "diskCopyReadySeconds": 0.008495443999890995,
+          "createWaitSeconds": 0.13329611100016336,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 4668,
+        "counter": 9,
+        "stateHash": "42fcf416155917f97fa26b1e5fea5787f8f8b5c84d6bf24e30f7d8dce90d9742",
+        "tapeHash": "0d3989872afbd65478acc3e00cf71b791ccddc7f067a86df4bfbb811e4807eb2"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 4668,
+        "counter": 12,
+        "stateHash": "42fcf416155917f97fa26b1e5fea5787f8f8b5c84d6bf24e30f7d8dce90d9742",
+        "tapeHash": "0d3989872afbd65478acc3e00cf71b791ccddc7f067a86df4bfbb811e4807eb2"
+      },
+      "a": {
+        "seed": 4668,
+        "treatment": 1,
+        "stateHash": "42fcf416155917f97fa26b1e5fea5787f8f8b5c84d6bf24e30f7d8dce90d9742",
+        "tapeHash": "0d3989872afbd65478acc3e00cf71b791ccddc7f067a86df4bfbb811e4807eb2",
+        "counter": 15,
+        "pnl": 15.542617752463878,
+        "approved": 58,
+        "rejected": 182,
+        "finalStateHash": "752520f900158565f8c48a7091bd12416d465a729aeedf65ced00d61fbe61039"
+      },
+      "b": {
+        "seed": 4668,
+        "treatment": 1.6,
+        "stateHash": "42fcf416155917f97fa26b1e5fea5787f8f8b5c84d6bf24e30f7d8dce90d9742",
+        "tapeHash": "0d3989872afbd65478acc3e00cf71b791ccddc7f067a86df4bfbb811e4807eb2",
+        "counter": 15,
+        "pnl": -115.91293036341787,
+        "approved": 58,
+        "rejected": 182,
+        "finalStateHash": "75b57235d6e495548c8d7e777d66b45ed12e5cbe833c4fdc6c1ffc9c088c4015"
+      },
+      "difference": -131.45554811588175,
+      "elapsedSeconds": 3.1746592100007547
+    },
+    {
+      "index": 29,
+      "seed": 4799,
+      "point": "pnt_1d1bdd53d3173797def0",
+      "captureCallSeconds": 0.007353633000093396,
+      "pointReadySeconds": 0.21525993999966886,
+      "seeded": {
+        "ok": true,
+        "seed": 4799,
+        "counter": 0,
+        "stateHash": "397df055580cbdf71f6b79427878cc930c5bca365e4c37117221a65f988c8332",
+        "tapeHash": "cbf494bb623570c1ba33ef7d10da4c00c3aa89ddbb3d58968ebdbea44da87a54"
+      },
+      "forks": {
+        "cp-a": {
+          "id": "mch_1217064fdc2f8faa5a91",
+          "diskCopyCallSeconds": 0.009106290999625344,
+          "diskCopyReadySeconds": 0.006016859999363078,
+          "createWaitSeconds": 0.14108951299931505,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.5"
+          ],
+          "egress": [
+            false
+          ]
+        },
+        "cp-b": {
+          "id": "mch_c5ba7e60f9701a567e86",
+          "diskCopyCallSeconds": 0.011065076999329904,
+          "diskCopyReadySeconds": 0.011007045000042126,
+          "createWaitSeconds": 0.14343606199963688,
+          "phase": "running",
+          "addresses": [
+            "10.64.0.6"
+          ],
+          "egress": [
+            false
+          ]
+        }
+      },
+      "healthA": {
+        "ok": true,
+        "seed": 4799,
+        "counter": 9,
+        "stateHash": "397df055580cbdf71f6b79427878cc930c5bca365e4c37117221a65f988c8332",
+        "tapeHash": "cbf494bb623570c1ba33ef7d10da4c00c3aa89ddbb3d58968ebdbea44da87a54"
+      },
+      "healthB": {
+        "ok": true,
+        "seed": 4799,
+        "counter": 13,
+        "stateHash": "397df055580cbdf71f6b79427878cc930c5bca365e4c37117221a65f988c8332",
+        "tapeHash": "cbf494bb623570c1ba33ef7d10da4c00c3aa89ddbb3d58968ebdbea44da87a54"
+      },
+      "a": {
+        "seed": 4799,
+        "treatment": 1,
+        "stateHash": "397df055580cbdf71f6b79427878cc930c5bca365e4c37117221a65f988c8332",
+        "tapeHash": "cbf494bb623570c1ba33ef7d10da4c00c3aa89ddbb3d58968ebdbea44da87a54",
+        "counter": 15,
+        "pnl": 108.91727529915846,
+        "approved": 50,
+        "rejected": 190,
+        "finalStateHash": "1c4b8848a959f858bd6adcc6a8ce267eb320c96e83aca02dbee5deaaa4afcfad"
+      },
+      "b": {
+        "seed": 4799,
+        "treatment": 1.6,
+        "stateHash": "397df055580cbdf71f6b79427878cc930c5bca365e4c37117221a65f988c8332",
+        "tapeHash": "cbf494bb623570c1ba33ef7d10da4c00c3aa89ddbb3d58968ebdbea44da87a54",
+        "counter": 16,
+        "pnl": 951.7029902656083,
+        "approved": 69,
+        "rejected": 171,
+        "finalStateHash": "6991d7ab58b02a46eae00de217564783bb128bec35ce44df1d3e4983aecb63be"
+      },
+      "difference": 842.7857149664499,
+      "elapsedSeconds": 3.056227132999993
+    }
+  ],
+  "controls": {
+    "zeroTreatment": {
+      "a": {
+        "seed": 1000,
+        "treatment": 1,
+        "stateHash": "862443a9f94c3eb3f3ec87a577bfba34907fc2b508636b5c50560ba50dc59ad1",
+        "tapeHash": "cb6d28c24f29877597f9b1031c295a457f1538c1ee10e6261d864ef95a4b9f06",
+        "counter": 14,
+        "pnl": 959.3643954951328,
+        "approved": 52,
+        "rejected": 188,
+        "finalStateHash": "eb7778efff0577fa09addbe7dc2366c5e734419aa0d0c57b19cecc044e3b79c8"
+      },
+      "b": {
+        "seed": 1000,
+        "treatment": 1,
+        "stateHash": "862443a9f94c3eb3f3ec87a577bfba34907fc2b508636b5c50560ba50dc59ad1",
+        "tapeHash": "cb6d28c24f29877597f9b1031c295a457f1538c1ee10e6261d864ef95a4b9f06",
+        "counter": 14,
+        "pnl": 959.3643954951328,
+        "approved": 52,
+        "rejected": 188,
+        "finalStateHash": "eb7778efff0577fa09addbe7dc2366c5e734419aa0d0c57b19cecc044e3b79c8"
+      },
+      "difference": 0.0,
+      "finalHashesEqual": true
+    },
+    "tamperedTape": {
+      "run": {
+        "seed": 1000,
+        "treatment": 1.6,
+        "stateHash": "862443a9f94c3eb3f3ec87a577bfba34907fc2b508636b5c50560ba50dc59ad1",
+        "tapeHash": "6fd27165c5ce2fb0e99ec16603a3a3b2cbaaf36e64fe9542c15bf56e58e731b3",
+        "counter": 16,
+        "pnl": 1547.8720787379434,
+        "approved": 67,
+        "rejected": 173,
+        "finalStateHash": "c1284cbc5647bb3e207df52d035d00c5ce49e22b3d7c5f06ebc18775a8d4e8d6"
+      },
+      "verifierRejects": true
+    },
+    "egress": {
+      "egress": "blocked",
+      "error": "ENOTFOUND"
+    },
+    "proxy": {
+      "cpARead": {
+        "scope": "read",
+        "upstreamStatus": 200,
+        "upstream": "{\"identity\":\"cp-a\",\"machineId\":\"mch_88055dfa8838031728a7\",\"ok\":true,\"status\":200,\"response\":{\"scope\":\"read\",\"authorizationInjected\":true}}"
+      },
+      "cpAWriteDenied": {
+        "scope": "write",
+        "upstreamStatus": 403,
+        "upstream": "{\"identity\":\"cp-a\",\"machineId\":\"mch_88055dfa8838031728a7\",\"ok\":false,\"status\":403,\"reason\":\"scope not granted\"}"
+      },
+      "cpBWrite": {
+        "scope": "write",
+        "upstreamStatus": 200,
+        "upstream": "{\"identity\":\"cp-b\",\"machineId\":\"mch_76a0c77adb67a25567cd\",\"ok\":true,\"status\":200,\"response\":{\"scope\":\"write\",\"authorizationInjected\":true}}"
+      },
+      "wrongDummy": {
+        "scope": "read",
+        "upstreamStatus": 401,
+        "upstream": "{\"identity\":\"cp-a\",\"machineId\":\"mch_88055dfa8838031728a7\",\"ok\":false,\"status\":401,\"reason\":\"bad dummy\"}"
+      }
+    }
+  },
+  "cleanupErrors": [],
+  "status": "complete",
+  "network": "net_595827ffe0dfd588a6bc",
+  "warm": {
+    "id": "mch_640d56b125f2103501c7",
+    "created": false,
+    "health": {
+      "ok": true,
+      "seed": 4242,
+      "counter": 304,
+      "stateHash": "8e0a3d9322aef55420034c18da386ae39f8578e510923916a3cea8a1fb7e1353",
+      "tapeHash": "efb1f2ce0af8c1dbd55a9a6beca99022d872d779c4470a07b3f94d162fa02f9c"
+    }
+  },
+  "elapsedSeconds": 95.60293436050415,
+  "summary": {
+    "pairs": 30,
+    "pairedDifferences": [
+      419.2433802075575,
+      1256.038186285543,
+      1103.588050772018,
+      -74.72134500657285,
+      410.8420801812506,
+      587.41908068268,
+      -20.52883973770622,
+      552.4506954263544,
+      -39.01711141028926,
+      665.0202358332336,
+      1223.0886539421497,
+      -323.898248702787,
+      405.9801138395999,
+      497.2008548983349,
+      385.34058851274085,
+      255.63620013996717,
+      242.61773444331857,
+      390.80713838295503,
+      1751.2788475083569,
+      320.0678541941222,
+      272.73222103921944,
+      360.87963247469816,
+      733.1249418096631,
+      -485.9970642605762,
+      336.0370683676707,
+      124.28412472594357,
+      180.91894207152222,
+      207.31006251933204,
+      -131.45554811588175,
+      842.7857149664499
+    ],
+    "unpairedDifferencesCrossSeed": [
+      1733.1123537246674,
+      -512.3125691637647,
+      2822.847632542516,
+      -3322.5201104150374,
+      1919.2034964875015,
+      2166.607667291565,
+      -1304.5593250826178,
+      -490.3307456368315,
+      -716.4772910891643,
+      2318.0092947236362,
+      218.2402205199359,
+      1595.1199592049418,
+      1636.9984120738216,
+      -495.9437729120659,
+      -1094.8440978827487,
+      1815.3398778345236,
+      -1408.2414912127197,
+      306.04895251196103,
+      88.65933714564494,
+      2612.9072187547645,
+      -261.2972814970866,
+      3052.337075590044,
+      -3609.245799943946,
+      453.60039529016507,
+      1237.5353556773566,
+      -1487.0133934128537,
+      988.4077227828525,
+      -18.96572083286995,
+      936.1603725131444,
+      1269.6905004035318
+    ],
+    "pairedVariance": 227304.08706285135,
+    "unpairedVarianceCrossSeed": 2829790.7906714478,
+    "varianceRatio": 0.08032540349349185,
+    "varianceReductionPercent": 91.96745965065082,
+    "pairedCorrelation": 0.924050541652632,
+    "meanDifference": 414.96914153302896,
+    "medianDifference": 373.1101104937195
+  }
+}

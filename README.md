@@ -74,9 +74,30 @@ two memory-identical forks as distinct machines through WhoIs:
   working.
 - The test credential was not found in either fork or point metadata.
 
-These are one-pair cluster measurements. The 30-pair cluster variance
-run is prepared in `scripts/session2.py` and is not claimed until its raw
-JSON exists.
+The 30-pair cluster variance run completed on the same cluster, raw data
+in `results/cluster-session2.json`:
+
+| Measurement | Result |
+| --- | ---: |
+| Completed pairs | 30 of 30 |
+| Paired difference variance | 227,304 |
+| Cross-seed unpaired difference variance | 2,829,791 |
+| Variance ratio | 0.0803, about 92 percent lower paired variance |
+| Paired outcome correlation | 0.924 |
+| Mean paired difference | 414.97 |
+| Median paired difference | 373.11 |
+| Point ready, median / p95 | 0.214 s / 0.220 s |
+| Fork create with wait, median / p95 | 0.123 s / 0.169 s |
+| Pair elapsed, median | 2.852 s |
+| Cleanup errors | 0 |
+
+First-pair controls in the same run: zero treatment difference exactly
+0 with equal final hashes, tampered tape rejected by hash, direct egress
+blocked, fork A read allowed and write denied, fork B write allowed,
+wrong dummy rejected. A separate revoke control
+(`results/cluster-revoke-control.json`) revoked fork A after a successful
+read; its next read was rejected with policy revoked while fork B kept
+working.
 
 ## Local proof numbers
 
@@ -216,9 +237,11 @@ are the platform this builds on.
 
 ## Honest limits
 
-- One real cluster pair, zero treatment, tamper rejection, egress
-  blocking, and the WhoIs proxy are measured. Thirty-pair cluster
-  variance is prepared, not yet claimed.
+- Thirty real cluster pairs, zero treatment, tamper rejection, egress
+  blocking, WhoIs scope, wrong-dummy rejection, and policy revoke are
+  measured, with raw JSON in `results/`. The proxy image build is also
+  proven: Node 22 glibc, pinned SDK 0.1.21, 86,467,626 bytes. Pushing
+  that image to a worker-pullable registry remains an operator step.
 - The workload is a risk/pricing model, not a production trading system.
   The harness is generic: any process whose warm state matters can be
   paired the same way.

@@ -53,7 +53,7 @@ const server = createServer(async (req, res) => {
         signal: AbortSignal.timeout(5000),
       });
       const body = await upstream.text();
-      return json(upstream.status, { scope, upstream: body });
+      return json(200, { scope, upstreamStatus: upstream.status, upstream: body });
     }
     if (url.pathname === "/egress") {
       try {

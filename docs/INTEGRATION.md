@@ -133,3 +133,39 @@ pair, cleanup of forks and points, cross-seed unpaired summary, wall
 clock deadline, and hibernate command in finally. Logic is proven
 against a fake vx fixture in the test suite. Cluster numbers remain
 unclaimed until the real session writes complete raw JSON.
+
+## Second session results, 26 Dec 2026
+
+Doom explicitly approved running session2 after the execution-risk gate
+was explained. The outer boxd machine was awake 03:25:26 to 03:32:40 UTC,
+about 7 minutes, inside the 35 minute cap, then hibernated. Balance
+before wake $4.969825 with $0.015377 accruing; after hibernate $4.954555.
+Active org restored to r0ebn-virtax.
+
+The 30-pair run completed 30 of 30 with zero cleanup errors, raw JSON in
+`results/cluster-session2.json`. Paired difference variance 227,304.09,
+cross-seed unpaired variance 2,829,790.79, variance ratio 0.0803,
+variance reduction 91.97 percent, paired correlation 0.9241, mean
+difference 414.97, median 373.11. Point ready median 0.214 s and p95
+0.220 s. Fork create-with-wait median 0.123 s and p95 0.169 s across 60
+forks. Pair elapsed median 2.852 s.
+
+Controls: zero treatment difference exactly 0 with equal final hashes,
+tampered tape hash differed and verifier rejected, direct egress blocked
+ENOTFOUND, cp-a read allowed and write denied 403, cp-b write allowed,
+wrong dummy rejected 401. Separate revoke control in
+`results/cluster-revoke-control.json`: cp-a read allowed, admin revoke,
+cp-a next read rejected 403 policy revoked, cp-b read still allowed.
+
+Two session defects were found and fixed honestly. The guest proxy
+endpoint returned the upstream 403 as its own HTTP status, so wget in
+the harness failed on an expected denial; the guest now wraps
+upstreamStatus in a 200 response. The running proxy still held the
+first session's revoked cp-a policy and had no admin policy endpoint;
+restarting the host-service process restored configured policies, and
+the revoke endpoint already present in the bundle proved revoke again.
+
+Proxy image build is now proven with Docker on the outer machine:
+`counterpoint-proxy:0.1.21`, image id sha256:2d6a044a..., 86,467,626
+bytes, amd64 linux, Node v22.24.0, SDK virtax 0.1.21 present with proxy
+files. Push to a worker-pullable registry remains an operator step.
