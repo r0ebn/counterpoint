@@ -8,8 +8,8 @@
   "scripts": {
     "demo": "node scripts/demo.mjs",
     "test": "node --test",
-    "check": "scripts/install.sh --check --skip-npm",
-    "fake": "scripts/install.sh --fake --skip-npm",
+    "check": "bash scripts/install.sh --check --skip-npm",
+    "fake": "bash scripts/install.sh --fake --skip-npm",
     "session2:dry": "python3 scripts/session2.py --dry-run",
     "verify": "node scripts/verify.mjs"
   },

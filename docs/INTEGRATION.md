@@ -9,7 +9,7 @@ outside the machine from a secret-store reference.
 ## Local verification
 
 ```sh
-scripts/install.sh --fake
+bash scripts/install.sh --fake
 npm run verify
 ```
 
@@ -27,7 +27,7 @@ before changing host services.
 
 ```sh
 COUNTERPOINT_PROXY_IMAGE=ghcr.io/you/counterpoint-proxy:0.1.21 \
-scripts/install.sh --apply --build-image --push-image \
+bash scripts/install.sh --apply --build-image --push-image \
   --cluster-toml /path/to/cluster.toml \
   --secret-store sto_your_store \
   --virtax-install /path/to/virtax-install \

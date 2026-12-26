@@ -41,7 +41,10 @@ class Vx:
         remaining = self.deadline - time.monotonic()
         if remaining <= 0:
             raise SessionError("session deadline exceeded")
-        cmd = [self.binary, "--json", *args]
+        # A .py vx (the test fixture) runs through python3 so the suite does
+        # not depend on the executable bit surviving every clone or upload.
+        prefix = ["python3", self.binary] if self.binary.endswith(".py") else [self.binary]
+        cmd = [*prefix, "--json", *args]
         stdin = open(input_path, "rb") if input_path else None
         try:
             proc = subprocess.run(

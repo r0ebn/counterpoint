@@ -8,7 +8,7 @@ import { join } from "node:path";
 const root = new URL("..", import.meta.url).pathname;
 
 test("install check is dry and pins the SDK", () => {
-  const out = execFileSync("scripts/install.sh", ["--check", "--skip-npm"], {
+  const out = execFileSync("bash", ["scripts/install.sh", "--check", "--skip-npm"], {
     cwd: root,
     encoding: "utf8",
   });

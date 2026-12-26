@@ -118,7 +118,7 @@ Requires Node 22 or later and Python 3.11 or later for the installer
 checks. From a fresh clone:
 
 ```sh
-scripts/install.sh --fake
+bash scripts/install.sh --fake
 ```
 
 That installs the pinned `virtax@0.1.21` SDK with `npm ci`, validates
@@ -131,7 +131,7 @@ Individual commands:
 ```sh
 npm test
 npm run demo
-scripts/install.sh --check
+bash scripts/install.sh --check
 python3 scripts/session2.py --dry-run
 ```
 
@@ -157,7 +157,7 @@ Operator apply, one command:
 
 ```sh
 COUNTERPOINT_PROXY_IMAGE=ghcr.io/you/counterpoint-proxy:0.1.21 \
-scripts/install.sh --apply --build-image --push-image \
+bash scripts/install.sh --apply --build-image --push-image \
   --cluster-toml /path/to/cluster.toml \
   --secret-store sto_your_store \
   --virtax-install /path/to/virtax-install \
