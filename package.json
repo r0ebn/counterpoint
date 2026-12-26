@@ -1,1 +1,21 @@
-{"description":"Safe counterfactual forks on Virtax","engines":{"node":">=22"},"name":"counterpoint","private":true,"scripts":{"demo":"node scripts/demo.mjs","test":"node --test"},"type":"module","version":"0.1.0","dependencies":{"virtax":"0.1.21"}}
+{
+  "description": "Safe counterfactual forks on Virtax",
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "counterpoint",
+  "private": true,
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "test": "node --test",
+    "check": "scripts/install.sh --check --skip-npm",
+    "fake": "scripts/install.sh --fake --skip-npm",
+    "session2:dry": "python3 scripts/session2.py --dry-run"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "dependencies": {
+    "virtax": "0.1.21"
+  },
+  "license": "MIT"
+}

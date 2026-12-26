@@ -2,23 +2,27 @@
 
 **Safe counterfactual forks on Virtax.**
 
-Counterpoint answers one question cleanly: *what would have happened if
-exactly one decision had been different, and everything else had stayed
-the same?*
+What would have happened if exactly one decision had been different, and
+everything else had stayed the same?
 
-It forks a warm, running Virtax machine twice from one point. Both forks
-start from identical memory: the same book, cache, queue, and userspace
-RNG. Both replay the identical event tape. One parameter differs. The
-difference in outcome is therefore the effect of that parameter, not the
-noise of two independent restarts. This is the common-random-numbers
-technique from scientific simulation, moved onto live process state that
-only a Virtax point can freeze.
+Counterpoint forks a warm, running Virtax machine twice from one point.
+Both forks inherit identical memory: the same book, feature cache,
+pending-order queue, and userspace RNG. Both replay the identical event
+tape. One parameter differs. The outcome difference is therefore the
+effect of that parameter, not the noise of two independent restarts.
 
-While the experiment runs, the forks may need real APIs. The real
-credential never enters a machine. Forks hold a worthless dummy; a
-Virtax host service identifies the calling fork through WhoIs, checks a
-per-fork policy, and injects the real credential outside the machine.
-Identical memory, distinct identity, no secret in the point.
+This is common random numbers from scientific simulation, moved onto
+live process state that only a Virtax point can freeze. A Docker restart
+or a disk snapshot loses the warm state and confounds the comparison.
+
+While the experiment runs, forks may need real APIs. The real credential
+never enters a machine. Forks hold a worthless dummy; a Virtax host
+service identifies the calling fork through WhoIs, checks per-fork
+policy, and injects the real credential outside the machine.
+
+**Identical memory. Distinct identity. No secret in the point.**
+
+![Counterpoint architecture](docs/architecture.svg)
 
 ## The invariant
 
@@ -26,92 +30,206 @@ Identical memory, distinct identity, no secret in the point.
 > in treatment, and the real credential never exists in either fork's
 > memory, disk, environment, or point.
 
-Every part is checked, not claimed:
+Every clause is checked, not claimed:
 
-- Zero treatment produces exactly zero difference.
+- Zero treatment produces exactly zero difference and equal final hashes.
 - The verifier rejects a pair whose initial-state hash or tape hash differs.
-- A stolen dummy from an unknown identity is rejected; identity, not the
+- Direct egress from a fork is blocked.
+- A stolen dummy from an unknown identity is rejected. Identity, not the
   dummy, carries authority.
 - Revoking one fork's policy rejects its next request and leaves other
   forks working.
-- The real credential never appears in responses or audit records.
+- The real credential never appears in responses, audit records, forks,
+  or point metadata.
 
-## Run it locally
+## Measured on a real Virtax cluster
 
-Requires Node 22 or later. No dependencies.
+Environment: Virtax 0.1.21, single node nested in a boxd machine
+(8 vCPU / 32 GiB, Ubuntu 24.04 guest kernel 7.0), measured 26 Dec 2026.
+The warm workload ran in an `oci` machine with egress set to none.
+
+| Measurement | Result |
+| --- | ---: |
+| Capture warm machine, point ready | 1.262 s |
+| Fork A create with wait | 0.096 s |
+| Fork B create with wait | 0.189 s |
+| Treatment 1.0 PnL | 1603.7915 |
+| Treatment 1.6 PnL, identical tape | 1870.2075 |
+| Paired difference | 266.4160 |
+| Zero-treatment difference | exactly 0 |
+| Tampered tape | different hash, verifier rejects |
+| Direct egress | blocked, ENOTFOUND |
+
+Both forks reported identical initial-state and tape hashes, and the
+in-memory counter continued from the warm machine into both forks.
+
+The secrets proxy host service at `169.254.169.254:18080` identified the
+two memory-identical forks as distinct machines through WhoIs:
+
+- Fork A could read but not write.
+- Fork B could write.
+- An unregistered machine with the same dummy was rejected.
+- A wrong dummy was rejected.
+- After revoking fork A, its next request was rejected while fork B kept
+  working.
+- The test credential was not found in either fork or point metadata.
+
+These are one-pair cluster measurements. The 30-pair cluster variance
+run is prepared in `scripts/session2.py` and is not claimed until its raw
+JSON exists.
+
+## Local proof numbers
+
+The local fixture is separate from cluster measurements. It proves the
+logic and statistics without a cluster:
+
+- 60 local pairs.
+- Paired difference variance: 183,547.
+- Independent-restart difference variance: 2,559,794.
+- Variance ratio: 0.0717, about 93 percent lower paired variance.
+- Paired outcome correlation: 0.937.
+- Mean paired difference: 350.69.
+- Zero treatment: difference exactly 0.
+
+## Quickstart, local, one command
+
+Requires Node 22 or later and Python 3.11 or later for the installer
+checks. From a fresh clone:
+
+```sh
+scripts/install.sh --fake
+```
+
+That installs the pinned `virtax@0.1.21` SDK with `npm ci`, validates
+the guest workload, proxy host service, cluster-service TOML, and
+bootstrap script, then runs the proof suite and demo. It touches no
+cluster.
+
+Individual commands:
 
 ```sh
 npm test
 npm run demo
+scripts/install.sh --check
+python3 scripts/session2.py --dry-run
 ```
 
-`npm test` runs the full local proof suite. `npm run demo` prints the
-zero-treatment control, the paired-versus-unpaired variance experiment,
-and the proxy policy attempts as JSON.
+## Quickstart, cluster
 
-Local numbers from the current fixture, 60 pairs: paired difference
-variance is about 7 percent of independent-restart difference variance,
-with paired outcome correlation about 0.94. These are local fixture
-numbers, kept separate from the cluster numbers below.
+Prerequisites, honestly:
 
-## Measured on a real Virtax cluster
+- An existing Virtax 0.1.21 cluster and operator access to its
+  `cluster.toml` and `.virtax-state/`.
+- A worker with KVM and kernel 6.17 or later, as Virtax itself requires.
+- Docker or Podman to build the proxy image, and a registry the workers
+  can pull from. The image carries Node 22 glibc, the pinned SDK
+  `node_modules`, and the proxy. Alpine/musl Node does not start on the
+  glibc worker; that failure was measured, not guessed.
+- A Virtax secret store containing the real credential and admin token.
+  The installer writes secret references into `cluster.toml`, never
+  plain secret values.
+- On a single-worker cluster, hibernate or stop machines before apply:
+  changing host services updates worker configuration and machines have
+  nowhere to move.
 
-Environment: Virtax 0.1.21 single node nested in a boxd machine
-(8 vCPU / 32 GiB, Ubuntu 24.04 guest kernel 7.0), measured 26 Dec 2026.
-The warm workload ran in an `oci` machine with egress set to none.
+Operator apply, one command:
 
-- Capture of the warm machine: point ready in 1.26 s.
-- Fork creation with wait: 0.096 s and 0.189 s for the two forks.
-- Both forks reported identical initial-state hash and tape hash, and
-  the in-memory counter continued from the warm machine into both forks.
-- Treatment 1.0 versus 1.6 on the identical tape: PnL 1603.79 versus
-  1870.21, difference 266.42.
-- Zero treatment on both forks: difference exactly 0, final state
-  hashes equal.
-- A tampered tape produced a different tape hash, which the verifier
-  rejects before counting.
-- Direct egress from a fork was blocked.
-- The secrets proxy host service at 169.254.169.254 identified the two
-  identical forks as distinct machines through WhoIs: fork A could
-  read but not write, fork B could write, an unregistered machine with
-  the same dummy was rejected, a wrong dummy was rejected, and after
-  revoking fork A its next request was rejected while fork B kept
-  working. The test credential was not found in either fork or in the
-  point metadata.
+```sh
+COUNTERPOINT_PROXY_IMAGE=ghcr.io/you/counterpoint-proxy:0.1.21 \
+scripts/install.sh --apply --build-image --push-image \
+  --cluster-toml /path/to/cluster.toml \
+  --secret-store sto_your_store \
+  --virtax-install /path/to/virtax-install \
+  --bootstrap
+```
+
+This builds and pushes the proxy image, merges the
+`counterpoint-proxy` host-service block into `cluster.toml`
+idempotently with a backup, runs `virtax-install up --dry-run` then
+`up` from the cluster directory, and creates or reuses the
+`counterpoint` network and `counterpoint-node` Node boot disk through
+the SDK.
+
+Then run the 30-pair session from the cluster host:
+
+```sh
+VIRTAX_API=... VIRTAX_API_KEY=... \
+COUNTERPOINT_HIBERNATE_CMD='your-outer-machine-hibernate-command' \
+python3 scripts/session2.py --pairs 30 \
+  --out results/cluster-session2.json --timeout-minutes 35
+```
+
+Session 2 reseeds the warm machine before each capture, forks `cp-a`
+and `cp-b` with egress none, verifies hashes before counting, records
+raw JSON for every pair, runs zero-treatment, tampered-tape, egress, and
+proxy controls on the first pair, removes forks and points, computes
+paired and cross-seed unpaired variance, and runs the hibernate command
+in `finally`, including on failure.
 
 ## How it works
 
 1. A pricing/risk workload builds warm state that lives only in memory:
    an existing book, a feature cache, a pending-order queue, and a
    userspace RNG.
-2. The state is captured as a Virtax point. Two forks start from it with
-   egress closed.
-3. Each fork receives the same deterministic event tape and one treatment
-   value: the risk-limit multiplier.
-4. API calls leave through the secrets proxy host service. WhoIs names
-   the fork, policy decides the scope, the real credential is injected
-   outside the machine.
-5. The verifier hashes initial state and tape, rejects mismatched pairs,
-   and reports the paired difference, variance ratio, and correlation
-   against independent restarts.
+2. The warm machine is captured as a Virtax point.
+3. Two forks start from the point on an isolated network, egress none.
+4. Each fork replays the same deterministic event tape. Fork A receives
+   treatment 1.0, fork B treatment 1.6: the risk-limit multiplier.
+5. The verifier compares initial-state and tape hashes before any result
+   counts, then reports the paired difference.
+6. API calls leave through the secrets proxy host service. WhoIs names
+   the fork from its source address, policy decides scope, and the real
+   credential is injected outside the machine.
+7. Across seeds, paired differences are compared with a cross-seed
+   unpaired baseline: treatment A from one seed against treatment B
+   from the next seed, independent warm states, labelled as such.
+
+Virtax primitives doing real work: machines, points, disk copies,
+networks, egress rules, exec, host services, WhoIs, and secret-store
+references. This is not a wrapper around one API call.
+
+## Repository map
+
+- `src/workload.mjs`: deterministic warm state, tape, fork run.
+- `src/harness.mjs`: pair verifier and local paired experiment.
+- `src/stats.mjs`: shared variance, correlation, pair summary.
+- `src/proxy.mjs`: secrets proxy core, policy, audit.
+- `integration/guest.mjs`: guest workload HTTP service.
+- `integration/proxy-host.mjs`: WhoIs host service.
+- `integration/bootstrap-cluster.mjs`: idempotent network and disk setup.
+- `integration/Dockerfile.proxy`: Node glibc proxy image with SDK.
+- `integration/Dockerfile.guest`: packaged guest workload image.
+- `scripts/install.sh`: one-command check, fake, and operator apply.
+- `scripts/render-cluster-service.py`: idempotent `cluster.toml` merge.
+- `scripts/session2.py`: 30-pair cluster session with controls.
+- `docs/INTEGRATION.md`: integration plan and first-session raw results.
+- `docs/VIDEO.md`: three-minute demo script and shot list.
 
 ## What is new
 
 Built during the Virtax Holiday Hackathon: the counterfactual pairing
-harness, the deterministic warm-state workload and tape, the hash
-verifier, the paired statistics, and the WhoIs secrets proxy with
-per-fork policy and audit. Virtax itself, its SDK, points, forks, host
-services, and WhoIs are the platform this builds on.
+harness, deterministic warm-state workload and tape, hash verifier,
+paired statistics, WhoIs secrets proxy with per-fork policy and audit,
+one-command integration installer, and the 30-pair cluster session
+runner. Virtax itself, its SDK, points, forks, host services, and WhoIs
+are the platform this builds on.
 
 ## Honest limits
 
-- The local fixture proves the logic and statistics; the cluster run
-  above proves one real pair, zero treatment, tamper rejection, egress
-  blocking, and the WhoIs proxy. The 30-pair variance run on the
-  cluster is still to be measured before claiming it from Virtax forks.
+- One real cluster pair, zero treatment, tamper rejection, egress
+  blocking, and the WhoIs proxy are measured. Thirty-pair cluster
+  variance is prepared, not yet claimed.
 - The workload is a risk/pricing model, not a production trading system.
   The harness is generic: any process whose warm state matters can be
   paired the same way.
-- The proxy protects the credential from the point and the forks. It does
+- The proxy protects the credential from the point and forks. It does
   not make an authorized fork's API responses safe to leak; policy scope
   is the control for that.
+- Host-service installation is an operator action. Counterpoint does not
+  pretend a developer API key can change `cluster.toml`.
+- The proxy image must be pullable by workers. A local-only image tag is
+  enough for dry checks, not for a fresh worker.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

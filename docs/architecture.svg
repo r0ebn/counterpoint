@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">Counterpoint architecture</title>
+  <desc id="desc">A warm Virtax machine is captured as a point and forked twice with identical memory and tape. One treatment differs. A WhoIs secrets proxy injects the real credential outside both forks.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box { fill:#0f172a; stroke:#334155; stroke-width:2; rx:18; }
+      .accent { fill:#082f49; stroke:#0ea5e9; stroke-width:2; rx:18; }
+      .shield { fill:#052e16; stroke:#22c55e; stroke-width:2; rx:18; }
+      .warn { fill:#451a03; stroke:#f59e0b; stroke-width:2; rx:18; }
+      text { font-family: Inter, ui-sans-serif, system-ui, sans-serif; fill:#e2e8f0; }
+      .title { font-size:30px; font-weight:800; }
+      .head { font-size:21px; font-weight:750; }
+      .body { font-size:16px; fill:#cbd5e1; }
+      .small { font-size:14px; fill:#94a3b8; }
+      .line { stroke:#64748b; stroke-width:3; fill:none; marker-end:url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="620" fill="#020617"/>
+  <text x="48" y="58" class="title">Counterpoint</text>
+  <text x="48" y="88" class="body">Safe counterfactual forks on Virtax: identical memory, one decision changed, no secret in the point.</text>
+
+  <rect x="48" y="150" width="230" height="150" class="box"/>
+  <text x="72" y="190" class="head">Warm machine</text>
+  <text x="72" y="222" class="body">book + cache</text>
+  <text x="72" y="248" class="body">queue + userspace RNG</text>
+  <text x="72" y="274" class="small">state lives only in memory</text>
+
+  <rect x="360" y="150" width="210" height="150" class="accent"/>
+  <text x="384" y="190" class="head">Virtax point</text>
+  <text x="384" y="222" class="body">memory frozen</text>
+  <text x="384" y="248" class="body">processes frozen</text>
+  <text x="384" y="274" class="small">capture measured 1.262 s</text>
+
+  <rect x="660" y="105" width="230" height="130" class="box"/>
+  <text x="684" y="145" class="head">Fork A</text>
+  <text x="684" y="177" class="body">same state + tape</text>
+  <text x="684" y="203" class="body">treatment 1.0</text>
+
+  <rect x="660" y="285" width="230" height="130" class="box"/>
+  <text x="684" y="325" class="head">Fork B</text>
+  <text x="684" y="357" class="body">same state + tape</text>
+  <text x="684" y="383" class="body">treatment 1.6</text>
+
+  <rect x="950" y="185" width="202" height="150" class="accent"/>
+  <text x="974" y="225" class="head">Verifier</text>
+  <text x="974" y="257" class="body">state hash equal</text>
+  <text x="974" y="283" class="body">tape hash equal</text>
+  <text x="974" y="309" class="body">difference counted</text>
+
+  <path d="M278 225 H350" class="line"/>
+  <path d="M570 205 C615 190 615 175 650 170" class="line"/>
+  <path d="M570 250 C615 285 615 330 650 350" class="line"/>
+  <path d="M890 170 C925 190 925 225 940 245" class="line"/>
+  <path d="M890 350 C925 330 925 300 940 285" class="line"/>
+
+  <rect x="250" y="455" width="700" height="112" class="shield"/>
+  <text x="282" y="495" class="head">Secrets proxy host service</text>
+  <text x="282" y="527" class="body">dummy in forks → WhoIs names the fork → per-fork policy → real credential injected outside</text>
+  <text x="282" y="552" class="small">169.254.169.254:18080 · egress none · stolen dummy and revoked policy rejected</text>
+
+  <path d="M775 235 V445" class="line"/>
+  <path d="M775 415 V445" class="line"/>
+
+  <rect x="48" y="455" width="150" height="112" class="warn"/>
+  <text x="70" y="495" class="head">Controls</text>
+  <text x="70" y="527" class="body">zero = 0</text>
+  <text x="70" y="552" class="body">tamper rejected</text>
+</svg>
