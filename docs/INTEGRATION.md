@@ -108,3 +108,28 @@ and VIRTAX_API_KEY set, after the node disk exists. Next: 30-pair
 cluster variance run, one-command cluster install script including the
 proxy image, README screenshots, video, hand-in safe 30 Dec on doom's
 word.
+
+## Packaging and session 2 readiness, 26 Dec 2026
+
+One-command integration packaging is ready without touching a cluster:
+`scripts/install.sh --fake` from a fresh clone installs pinned
+`virtax@0.1.21`, validates Node glibc proxy image contents, guest
+workload, bootstrap script, and rendered host-service TOML, then runs
+the proof suite and demo. Operator apply merges the host-service block
+into an existing `cluster.toml` idempotently with secret-store
+references, optionally builds and pushes the proxy image, runs
+`virtax-install up --dry-run` then `up`, and bootstraps the named
+network and Node boot disk through the SDK.
+
+Docker and shellcheck were not available on the packaging VM, so image
+build is scripted and statically checked but not yet proven by a local
+build. The proxy image must be pushed to a registry workers can pull
+before a fresh worker can run it.
+
+Session 2 is ready in `scripts/session2.py`: 30 seeds, reseed before
+capture, paired forks egress none, hash verification, first-pair zero,
+tamper, egress and proxy controls, raw JSON checkpoint after every
+pair, cleanup of forks and points, cross-seed unpaired summary, wall
+clock deadline, and hibernate command in finally. Logic is proven
+against a fake vx fixture in the test suite. Cluster numbers remain
+unclaimed until the real session writes complete raw JSON.
