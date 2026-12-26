@@ -3,9 +3,9 @@ import { buildWarmState, buildTape, runFork, stateHash, tapeHash } from "../src/
 
 // Warm state lives only in this process's memory. A Virtax point freezes
 // it; forks continue with identical book, cache, queue, and RNG.
-const seed = Number(process.env.COUNTERPOINT_SEED ?? 4242);
-const warm = buildWarmState(seed);
-const tape = buildTape(seed);
+let seed = Number(process.env.COUNTERPOINT_SEED ?? 4242);
+let warm = buildWarmState(seed);
+let tape = buildTape(seed);
 const dummy = process.env.COUNTERPOINT_DUMMY ?? "dummy-not-a-secret";
 const proxyUrl = process.env.COUNTERPOINT_PROXY ?? "http://169.254.169.254:18080";
 let counter = 0;
@@ -19,14 +19,25 @@ const server = createServer(async (req, res) => {
   };
   try {
     if (url.pathname === "/health") {
-      return json(200, { ok: true, counter, stateHash: stateHash(warm), tapeHash: tapeHash(tape) });
+      return json(200, { ok: true, seed, counter, stateHash: stateHash(warm), tapeHash: tapeHash(tape) });
+    }
+    if (url.pathname === "/seed") {
+      const next = Number(url.searchParams.get("seed"));
+      if (!Number.isSafeInteger(next) || next < 0) return json(400, { error: "seed must be a non-negative integer" });
+      seed = next;
+      warm = buildWarmState(seed);
+      tape = buildTape(seed);
+      counter = 0;
+      return json(200, { ok: true, seed, counter, stateHash: stateHash(warm), tapeHash: tapeHash(tape) });
     }
     if (url.pathname === "/run") {
       const treatment = Number(url.searchParams.get("treatment") ?? 1);
+      if (!Number.isFinite(treatment) || treatment <= 0) return json(400, { error: "treatment must be positive" });
       const tamper = url.searchParams.get("tamper") === "1";
       const usedTape = tamper ? tape.map((e, i) => i === 0 ? { ...e, shock: e.shock + 1 } : e) : tape;
       const result = runFork(warm, usedTape, treatment);
       return json(200, {
+        seed,
         treatment,
         stateHash: stateHash(warm),
         tapeHash: tapeHash(usedTape),

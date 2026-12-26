@@ -117,3 +117,17 @@ test("bad dummy is rejected even for a known identity", async () => {
   assert.equal(res.ok, false);
   assert.equal(seen.length, 0);
 });
+
+import { summarizePairs } from "../src/stats.mjs";
+
+test("cluster summary uses cross-seed unpaired baseline and rejects tamper", () => {
+  const pairs = [1000, 1131, 1262, 1393].map((seed) => runPair(seed));
+  const summary = summarizePairs(pairs);
+  assert.equal(summary.pairs, 4);
+  assert.equal(summary.pairedDifferences.length, 4);
+  assert.equal(summary.unpairedDifferences.length, 4);
+  assert.ok(Number.isFinite(summary.varianceRatio));
+  const tampered = structuredClone(pairs);
+  tampered[0].b.tapeHash = "tampered";
+  assert.throws(() => summarizePairs(tampered), /tape hashes differ/);
+});

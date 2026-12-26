@@ -1,4 +1,5 @@
 import { buildWarmState, buildTape, runFork, stateHash, tapeHash } from "./workload.mjs";
+import { correlation, mean, variance } from "./stats.mjs";
 
 export class InvariantError extends Error {}
 
@@ -39,23 +40,6 @@ export function runUnpaired(seed, treatmentA = 1, treatmentB = 1.6) {
   return { a, b, difference: b.pnl - a.pnl };
 }
 
-function variance(xs) {
-  const mean = xs.reduce((s, x) => s + x, 0) / xs.length;
-  return xs.reduce((s, x) => s + (x - mean) ** 2, 0) / (xs.length - 1);
-}
-
-function correlation(xs, ys) {
-  const mx = xs.reduce((s, x) => s + x, 0) / xs.length;
-  const my = ys.reduce((s, y) => s + y, 0) / ys.length;
-  let cov = 0, vx = 0, vy = 0;
-  for (let i = 0; i < xs.length; i++) {
-    cov += (xs[i] - mx) * (ys[i] - my);
-    vx += (xs[i] - mx) ** 2;
-    vy += (ys[i] - my) ** 2;
-  }
-  return cov / Math.sqrt(vx * vy);
-}
-
 export function experiment(pairs = 60, baseSeed = 1000) {
   const pairedDiffs = [];
   const unpairedDiffs = [];
@@ -77,6 +61,6 @@ export function experiment(pairs = 60, baseSeed = 1000) {
     unpairedVariance,
     varianceRatio: pairedVariance / unpairedVariance,
     pairedCorrelation: correlation(aOutcomes, bOutcomes),
-    meanDifference: pairedDiffs.reduce((s, x) => s + x, 0) / pairs,
+    meanDifference: mean(pairedDiffs),
   };
 }
