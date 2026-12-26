@@ -1,0 +1,10 @@
+# Counterpoint guest workload image. The measured cluster session uploads
+# the same files into a Node boot disk; this image is the packaged form of
+# the identical guest for operators who prefer an OCI reference.
+FROM node:22-bookworm-slim
+WORKDIR /app
+COPY src/workload.mjs ./src/workload.mjs
+COPY integration/guest.mjs ./integration/guest.mjs
+ENV COUNTERPOINT_PROXY=http://169.254.169.254:18080
+EXPOSE 8080
+CMD ["node", "integration/guest.mjs"]
