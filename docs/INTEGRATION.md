@@ -64,3 +64,47 @@ balance checked, hibernate command ready before wake.
 
 Any step failing stops the session at that evidence; the failure, exact
 error, and next fix are recorded honestly instead of burning credit.
+
+## First session results, 26 Dec 2026
+
+Environment: boxd machine virtax-proof 8 vCPU / 32 GiB Frankfurt, nested
+Ubuntu 24.04 kernel 7.0.0-56, Virtax 0.1.21 single node, worker-0 alive.
+Session awake about 18 minutes, inside the 45 minute cap. Balance before
+wake $4.979330 with $0.000303 accruing; after hibernate $4.979026 with
+$0.016165 accruing. Machine hibernated again, active org restored.
+
+Fork pair, raw: warm machine mch_640d56b125f2103501c7 egress none,
+health stateHash 8e0a3d93... tapeHash efb1f2ce... counter 437. Capture
+point pnt_415cb9112b14a0e757d3 ready in 1.262 s. Fork cp-a
+mch_172b8eda4ef804e3e1f4 at 10.64.0.5 egress false, create wait 0.096 s.
+Fork cp-b mch_b52335abfa4196ed0a7c at 10.64.0.6 egress false, create
+wait 0.189 s. Health hashes identical in both forks, counters 444 and
+447 continuing the warm process. Treatment 1.0 PnL 1603.7915 approved 48
+rejected 192; treatment 1.6 PnL 1870.2075 approved 59 rejected 181;
+difference 266.4160. Zero treatment both forks PnL 1603.7915, difference
+exactly 0, final hashes equal. Tampered tape hash 85aee574... differs
+from efb1f2ce..., verifier rejects. Direct egress blocked ENOTFOUND.
+
+Proxy, raw: host service counterpoint-proxy at 169.254.169.254:18080.
+Adding it required hibernating all machines first because the single
+worker had nowhere to move them; virtax-install up then converged in
+about 16 s at pinned 0.1.21. Packaging lessons, each proven by an exact
+error: the command path is relative to the image files
+(usr/local/bin/node), an Alpine musl Node cannot start on the glibc
+worker, the script argument is relative (proxy.mjs), bundling breaks
+the SDK's import.meta proto lookup, so the image must carry Node, the
+SDK node_modules, and the proxy together, see Dockerfile.proxy.
+WhoIs identified cp-a and cp-b distinctly despite identical memory:
+cp-a read allowed authorizationInjected true, cp-a write 403 scope not
+granted, cp-b write allowed, cp-warm with the same dummy 403 unknown
+identity, wrong dummy 401, revoke cp-a then read 403 policy revoked
+while cp-b read stayed allowed. Audit recorded all seven decisions.
+The test credential was absent from both forks and point metadata.
+Forks survived hibernate and wake with the guest process and counter
+intact, counter 1191 after wake.
+
+Reproduce: integration/session.py on the cluster host with VIRTAX_API
+and VIRTAX_API_KEY set, after the node disk exists. Next: 30-pair
+cluster variance run, one-command cluster install script including the
+proxy image, README screenshots, video, hand-in safe 30 Dec on doom's
+word.

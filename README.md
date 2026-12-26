@@ -52,8 +52,32 @@ and the proxy policy attempts as JSON.
 Local numbers from the current fixture, 60 pairs: paired difference
 variance is about 7 percent of independent-restart difference variance,
 with paired outcome correlation about 0.94. These are local fixture
-numbers; Virtax fork numbers are measured separately on the cluster and
-reported with their environment.
+numbers, kept separate from the cluster numbers below.
+
+## Measured on a real Virtax cluster
+
+Environment: Virtax 0.1.21 single node nested in a boxd machine
+(8 vCPU / 32 GiB, Ubuntu 24.04 guest kernel 7.0), measured 26 Dec 2026.
+The warm workload ran in an `oci` machine with egress set to none.
+
+- Capture of the warm machine: point ready in 1.26 s.
+- Fork creation with wait: 0.096 s and 0.189 s for the two forks.
+- Both forks reported identical initial-state hash and tape hash, and
+  the in-memory counter continued from the warm machine into both forks.
+- Treatment 1.0 versus 1.6 on the identical tape: PnL 1603.79 versus
+  1870.21, difference 266.42.
+- Zero treatment on both forks: difference exactly 0, final state
+  hashes equal.
+- A tampered tape produced a different tape hash, which the verifier
+  rejects before counting.
+- Direct egress from a fork was blocked.
+- The secrets proxy host service at 169.254.169.254 identified the two
+  identical forks as distinct machines through WhoIs: fork A could
+  read but not write, fork B could write, an unregistered machine with
+  the same dummy was rejected, a wrong dummy was rejected, and after
+  revoking fork A its next request was rejected while fork B kept
+  working. The test credential was not found in either fork or in the
+  point metadata.
 
 ## How it works
 
@@ -81,9 +105,10 @@ services, and WhoIs are the platform this builds on.
 
 ## Honest limits
 
-- The local fixture proves the logic and statistics. It is not a Virtax
-  measurement; cluster fork timings and the 30-pair run are measured on
-  the real cluster before any claim is made from them.
+- The local fixture proves the logic and statistics; the cluster run
+  above proves one real pair, zero treatment, tamper rejection, egress
+  blocking, and the WhoIs proxy. The 30-pair variance run on the
+  cluster is still to be measured before claiming it from Virtax forks.
 - The workload is a risk/pricing model, not a production trading system.
   The harness is generic: any process whose warm state matters can be
   paired the same way.
