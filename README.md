@@ -2,6 +2,8 @@
 
 **Safe counterfactual forks on Virtax.**
 
+[Watch the 2:23 demo video](https://github.com/r0ebn/counterpoint/releases/download/v0.1.0-demo/counterpoint-demo.mp4)
+
 What would have happened if exactly one decision had been different, and
 everything else had stayed the same?
 
@@ -230,10 +232,14 @@ references. This is not a wrapper around one API call.
 
 Counterfactual forking itself is not claimed as empty ground. Multiverse
 explores live counterfactual forking and debugging, Twin compares machine
-copies that differ by a key, and MITOSIS searches speculative futures from
-one point. WhoIs-bound secret proxying also has prior art in vx-branch and
-kiln; Counterpoint's proxy is a supporting safety layer, not a claim to be
-the first secrets proxy.
+copies that differ by a key, MITOSIS searches speculative futures from
+one point, RewindLens replays event subsets on forks to isolate which
+events a failure needs, and mutfork forks a seeded machine per mutation
+test. None of those estimates a treatment effect from paired forks with
+identical state and tape. WhoIs-bound secret proxying also has prior art
+in vx-branch and kiln, and egress proxies that hold the real key outside
+the machine exist too, such as Viltrum; Counterpoint's proxy is a
+supporting safety layer, not a claim to be the first secrets proxy.
 
 The narrow, measured claim is the paired estimator: identical live memory,
 identical event tape, exactly one treatment difference, hash verification
