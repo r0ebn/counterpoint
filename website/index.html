@@ -104,7 +104,25 @@ pre code{background:none;border:none;color:inherit;padding:0}
 .big-quote em{font-style:normal;color:var(--teal)}
 footer{padding:56px 0 66px;margin-top:80px;border-top:1px solid var(--line);color:var(--muted);position:relative;z-index:1}
 footer a{font-weight:650}
-@media(max-width:720px){.links{display:none}.hero{padding-top:48px}#forkCanvas{height:270px}.stage-foot{grid-template-columns:1fr}.illus{text-align:left;max-width:none}.bar-row{grid-template-columns:1fr;gap:8px}.bar-row output{text-align:left}.blood-zone{padding:26px 20px}th,td{padding:11px 13px}section{padding-top:56px}}
+@media(max-width:720px){
+.links{display:none}.wrap{padding:0 18px}nav{padding:11px 0}.logo{font-size:1rem}
+.hero{padding:34px 0 28px}.eyebrow{font-size:.66rem;letter-spacing:.16em;gap:9px}.eyebrow::before{width:22px}
+h1{font-size:2.55rem;line-height:1.02;margin:.42em 0 .38em;max-width:none}
+.lede{font-size:1rem;line-height:1.62}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.btn{justify-content:center;padding:11px 12px;font-size:.92rem;white-space:nowrap}
+.btn.primary{grid-column:1/-1}
+.stage{margin-top:34px;border-radius:20px}.stage-head{padding:12px 16px;font-size:.72rem;gap:6px}
+#forkCanvas{height:252px}.stage-foot{grid-template-columns:1fr;gap:12px;padding:14px 16px 18px}
+.slider-row{gap:10px 14px}input[type=range]{flex:1;width:auto;min-width:170px}
+.illus{text-align:left;max-width:none}
+.stats{grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.stat{padding:19px 16px}.stat b{font-size:1.72rem}.stat span{font-size:.86rem;line-height:1.45;display:block;margin-top:6px}
+section{padding-top:52px}h2{font-size:1.82rem}.grid{grid-template-columns:1fr}.card{padding:22px}
+.diagram{padding:20px 14px 12px}.bar-row{grid-template-columns:1fr;gap:8px}.bar-row output{text-align:left}
+.blood-zone{padding:26px 18px}.drop{right:20px;top:20px}th,td{padding:11px 12px}table{font-size:.93rem}
+pre{padding:18px}.big-quote{font-size:1.42rem}footer{padding:42px 0 50px;margin-top:58px}
+}
+@media(max-width:380px){h1{font-size:2.32rem}.btn{font-size:.86rem;padding:10px 8px}.stats{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow,.logo .dot,.drop{animation:none}.reveal{opacity:1;transform:none;filter:none;transition:none}.fill{transition:none}.btn,.card,.stat{transition:none}}
 </style>
 </head>
@@ -313,7 +331,8 @@ function tapeY(x,mid,amp,seed){
 }
 function draw(){
   ctx.clearRect(0,0,W,H);
-  var mid=H*0.52,forkX=W*0.34,endX=W-46,startX=38;
+  var mobile=W<560;
+  var mid=H*0.52,forkX=mobile?W*0.38:W*0.34,endX=mobile?W-24:W-46,startX=mobile?22:38;
   /* particles */
   ctx.fillStyle="rgba(94,234,212,.35)";
   particles.forEach(function(p){
@@ -342,7 +361,7 @@ function draw(){
   for(var x=startX;x<=forkX;x+=3){var y=tapeY(x,mid,13,1.7);if(x===startX)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
   ctx.strokeStyle="#e8f6f2";ctx.lineWidth=3;ctx.shadowColor="rgba(255,255,255,.7)";ctx.shadowBlur=10;ctx.stroke();ctx.shadowBlur=0;
   /* forks: same tape shape, B offset grows with treatment */
-  var gap=H*0.30*diverge;
+  var gap=H*(mobile?0.23:0.30)*diverge;
   path("#5eead4","rgba(94,234,212,.8)",1,-H*0.10,1.7,3.2);
   path("#fbbf24","rgba(251,191,36,.8)",1,-H*0.10+gap,1.7,3.2);
   /* tape ticks: identical on both forks */
@@ -362,11 +381,11 @@ function draw(){
   ctx.fillStyle="#06231e";ctx.strokeStyle="#5eead4";ctx.lineWidth=2.5;
   ctx.beginPath();ctx.arc(forkX,py,pr,0,7);ctx.fill();ctx.stroke();
   ctx.fillStyle="#5eead4";ctx.beginPath();ctx.arc(forkX,py,3.4,0,7);ctx.fill();
-  /* labels */
-  ctx.font="700 12px ui-monospace,Menlo,monospace";ctx.textAlign="left";
-  ctx.fillStyle="#a7b6cc";ctx.fillText("WARM MACHINE",startX,34);
-  ctx.fillStyle="#5eead4";ctx.textAlign="center";ctx.fillText("VIRTAX POINT",forkX,34);
-  ctx.fillStyle="#a7b6cc";ctx.fillText("identical memory frozen",forkX,52);
+  /* labels: stacked on mobile so WARM MACHINE and VIRTAX POINT never overlap */
+  ctx.font="700 "+(mobile?10.5:12)+"px ui-monospace,Menlo,monospace";ctx.textAlign="left";
+  ctx.fillStyle="#a7b6cc";ctx.fillText("WARM MACHINE",startX,mobile?26:34);
+  ctx.fillStyle="#5eead4";ctx.textAlign="center";ctx.fillText("VIRTAX POINT",forkX,mobile?50:34);
+  ctx.fillStyle="#a7b6cc";ctx.fillText("identical memory frozen",forkX,mobile?68:52);
   var endBase=tapeY(endX,mid,13,1.7);
   ctx.textAlign="right";
   ctx.fillStyle="#5eead4";ctx.fillText("FORK A ×1.0",endX,endBase-H*0.10-16);
