@@ -2,6 +2,7 @@
 
 **Safe counterfactual forks on Virtax.**
 
+[Visit the live website](https://counterpoint-eta.vercel.app) ·
 [Watch the 2:23 demo video](https://github.com/r0ebn/counterpoint/releases/download/v0.1.0-demo/counterpoint-demo.mp4)
 
 What would have happened if exactly one decision had been different, and
