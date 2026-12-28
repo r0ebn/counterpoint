@@ -1,0 +1,7 @@
+Package {
+    name: "counterpoint_blood"
+    version: "0.1.0"
+    entry: "counterpoint_blood.main"
+    toolchain: "0.0.25"
+    caps: [.Stdio, .Env]
+}

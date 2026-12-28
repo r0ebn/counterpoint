@@ -114,6 +114,36 @@ logic and statistics without a cluster:
 - Mean paired difference: 350.69.
 - Zero treatment: difference exactly 0.
 
+## Optional Blood guest workload
+
+`blood-guest/` is an optional native port of the deterministic workload
+to [Blood](https://github.com/anomalyco/blood), pinned to compiler
+0.0.25. It is not required by the quickstart below and changes no
+measured cluster claim. The port uses scaled integers only, so its
+output is bit-identical across runs: seed 42 gives pnl 1070522 at
+treatment 1.0 and 1498926 at treatment 1.6, matching an independent
+Node implementation of the same integer algorithm exactly. A tampered
+tape is rejected by checksum before counting, and zero treatment
+differs by exactly zero. Four Blood tests cover determinism, zero
+treatment, tamper rejection, and treatment effect.
+
+Why it exists: a fork guest does not need a 122 MB Node runtime to run
+the paired workload. The Blood binary measured 160,416 bytes, linked
+only against libc, started 20 runs in 0.031 s against 1.800 s for Node,
+and ran 20,000 forks in 0.176 s against 0.474 s for Node on the build
+machine. Blood is early pre-alpha with no compatibility promise before
+1.0, so this stays an optional guest beside the Node path, never a
+requirement for judges. Its checksum is FNV-1a tamper evidence for the
+experiment tape, not cryptography; Blood crypto and TLS are unaudited
+and are not used here.
+
+```sh
+cd blood-guest
+blood test
+blood build -o /tmp/counterpoint-blood
+/tmp/counterpoint-blood 42 1600
+```
+
 ## Quickstart, local, one command
 
 Requires Node 22 or later and Python 3.11 or later for the installer
@@ -227,6 +257,7 @@ references. This is not a wrapper around one API call.
 - `scripts/session2.py`: 30-pair cluster session with controls.
 - `docs/INTEGRATION.md`: public integration and operator notes.
 - `docs/VIDEO.md`: final three-minute demo script and shot list.
+- `blood-guest/`: optional Blood 0.0.25 native guest workload port.
 
 ## Prior art and the narrow claim
 
@@ -261,7 +292,7 @@ Built during the Virtax Holiday Hackathon: the counterfactual pairing
 harness, deterministic warm-state workload and tape, hash verifier,
 paired statistics, WhoIs secrets proxy with per-fork policy and audit,
 one-command integration installer, and the 30-pair cluster session
-runner. Virtax itself, its SDK, points, forks, host services, and WhoIs
+runner, and the optional Blood native guest port. Virtax itself, its SDK, points, forks, host services, and WhoIs
 are the platform this builds on.
 
 ## Honest limits

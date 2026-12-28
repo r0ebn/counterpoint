@@ -1,0 +1,244 @@
+namespace counterpoint_blood
+
+// Deterministic integer port of the Counterpoint paired-fork workload.
+// All money and scores are scaled integers, so output is bit-identical
+// across runs and machines. The checksum is FNV-1a, a tamper-evidence
+// verifier for the experiment tape, not a cryptographic hash.
+
+@derive(Copy)
+pub struct Order {
+    pub asset: u64
+    pub size: i64
+    pub side: i64
+}
+
+@derive(Copy)
+pub struct Event {
+    pub asset: u64
+    pub shock: i64
+    pub demand: i64
+}
+
+@derive(Copy)
+pub struct Outcome {
+    pub pnl: i64
+    pub approved: u64
+    pub rejected: u64
+    pub state_checksum: u64
+    pub tape_checksum: u64
+}
+
+pub struct Warm {
+    pub rng: u32
+    pub volatility: Vec<i64>
+    pub liquidity: Vec<i64>
+    pub drift: Vec<i64>
+    pub queue: Vec<Order>
+    pub book: Vec<i64>
+    pub inventory: Vec<i64>
+    pub cash: i64
+    pub approved: u64
+    pub rejected: u64
+    pub pnl: i64
+}
+
+@overflow(wrap)
+pub fn next_u32(mut warm: Warm) -> u32 {
+    warm.rng = warm.rng + 0x6d2b79f5
+    let t0: u32 = warm.rng
+    let t1: u32 = (t0 ^ (t0 >> 15)) * (t0 | 1)
+    let t2: u32 = t1 ^ (t1 + ((t1 ^ (t1 >> 7)) * (t1 | 61)))
+    t2 ^ (t2 >> 14)
+}
+
+pub fn next_below(mut warm: Warm, bound: u64) -> u64 {
+    next_u32(mut warm).to_u64() % bound
+}
+
+pub fn next_milli(mut warm: Warm) -> i64 {
+    next_below(mut warm, 1000).to_i64()
+}
+
+pub fn build_warm(seed: u32) -> Warm {
+    let warm = Warm {
+        rng: seed,
+        volatility: Vec.new<i64>(),
+        liquidity: Vec.new<i64>(),
+        drift: Vec.new<i64>(),
+        queue: Vec.new<Order>(),
+        book: Vec.new<i64>(),
+        inventory: Vec.filled<i64>(24, 0),
+        cash: 10000000,
+        approved: 0,
+        rejected: 0,
+        pnl: 0,
+    }
+    for _asset in 0..24u64 {
+        warm.volatility.push(500 + next_milli(mut warm))
+        warm.liquidity.push(200 + next_milli(mut warm))
+        warm.drift.push(next_milli(mut warm) - 500)
+    }
+    for _i in 0..40u64 {
+        let asset = next_below(mut warm, 24)
+        let size = 1 + next_below(mut warm, 9).to_i64()
+        let side = if next_below(mut warm, 2) == 0 { -1 } else { 1 }
+        warm.queue.push(Order { asset, size, side })
+    }
+    for _asset in 0..24u64 {
+        warm.book.push(next_below(mut warm, 61).to_i64() - 30)
+    }
+    move warm
+}
+
+pub fn build_tape(seed: u32, length: u64) -> Vec<Event> {
+    let warm = Warm {
+        rng: seed ^ 0x9e3779b9,
+        volatility: Vec.new<i64>(),
+        liquidity: Vec.new<i64>(),
+        drift: Vec.new<i64>(),
+        queue: Vec.new<Order>(),
+        book: Vec.new<i64>(),
+        inventory: Vec.new<i64>(),
+        cash: 0,
+        approved: 0,
+        rejected: 0,
+        pnl: 0,
+    }
+    let tape = Vec.new<Event>()
+    for _i in 0..length {
+        let asset = next_below(mut warm, 24)
+        let shock = next_milli(mut warm) * 2 - 1000
+        let demand = next_milli(mut warm)
+        tape.push(Event { asset, shock, demand })
+    }
+    move tape
+}
+
+@overflow(wrap)
+pub fn mix(checksum: u64, value: i64) -> u64 {
+    let bits = value.to_u64()
+    let folded = (checksum ^ bits) * 1099511628211
+    (folded ^ (bits >> 32)) * 1099511628211
+}
+
+pub fn tape_checksum(tape: Vec<Event>) -> u64 {
+    let checksum: u64 = 1469598103934665603
+    for event in tape {
+        checksum = mix(checksum, event.asset.to_i64())
+        checksum = mix(checksum, event.shock)
+        checksum = mix(checksum, event.demand)
+    }
+    checksum
+}
+
+pub fn verify_tape(tape: Vec<Event>, expected: u64) -> bool {
+    tape_checksum(tape) == expected
+}
+
+pub fn run_fork(seed: u32, treatment_milli: i64, tape: Vec<Event>) -> Outcome {
+    let warm = build_warm(seed)
+    let risk_limit = 6 * treatment_milli / 1000
+    let head: u64 = 0
+    for event in tape {
+        let noise = next_milli(mut warm) - 500
+        let order = warm.queue[head]
+        head = head + 1
+        let next_asset = next_below(mut warm, 24)
+        let next_size = 1 + next_below(mut warm, 9).to_i64()
+        let next_side = if next_below(mut warm, 2) == 0 { -1 } else { 1 }
+        warm.queue.push(Order { asset: next_asset, size: next_size, side: next_side })
+        warm.pnl = warm.pnl + (warm.book[event.asset] + warm.inventory[event.asset]) * event.shock * 8
+        let held = warm.inventory[order.asset]
+        let exposure = (if held < 0 { -held } else { held }) + order.size
+        let score = warm.drift[order.asset] + event.shock * warm.volatility[order.asset] / 1000 + noise
+        if exposure <= risk_limit && score * order.side > -400 {
+            warm.approved = warm.approved + 1
+            warm.inventory[order.asset] = warm.inventory[order.asset] + order.side * order.size
+            warm.cash = warm.cash - order.side * order.size * 10000
+            warm.pnl = warm.pnl + order.side * order.size * score * warm.liquidity[order.asset] / 100
+        } else {
+            warm.rejected = warm.rejected + 1
+            warm.pnl = warm.pnl - 350
+        }
+    }
+    let checksum: u64 = 1469598103934665603
+    checksum = mix(checksum, warm.rng.to_u64().to_i64())
+    checksum = mix(checksum, warm.cash)
+    checksum = mix(checksum, warm.pnl)
+    checksum = mix(checksum, warm.approved.to_i64())
+    checksum = mix(checksum, warm.rejected.to_i64())
+    for value in warm.inventory {
+        checksum = mix(checksum, value)
+    }
+    Outcome {
+        pnl: warm.pnl,
+        approved: warm.approved,
+        rejected: warm.rejected,
+        state_checksum: checksum,
+        tape_checksum: tape_checksum(tape),
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let seed: u32 = 42
+    let treatment: i64 = 1000
+    let repeat: u64 = 1
+    if args.len() > 0 {
+        seed = (std.num.parse_u64(args[0]) ?? 42).to_u32()
+    }
+    if args.len() > 1 {
+        treatment = std.num.parse_i64(args[1]) ?? 1000
+    }
+    if args.len() > 2 {
+        repeat = std.num.parse_u64(args[2]) ?? 1
+    }
+    let tape = build_tape(seed, 240)
+    let expected = tape_checksum(tape)
+    if args.len() > 3 && args[3] == "tamper" {
+        let first = tape[0]
+        tape[0] = Event { asset: first.asset, shock: first.shock + 1, demand: first.demand }
+    }
+    if !verify_tape(tape, expected) {
+        std.sys.Stdio.write_out("rejected tape checksum mismatch\n")?
+        return 2
+    }
+    let outcome = run_fork(seed, treatment, tape)
+    let total: i64 = 0
+    for _i in 1..repeat {
+        total = total + run_fork(seed, treatment, tape).pnl
+    }
+    std.sys.Stdio.write_out("pnl=${outcome.pnl} approved=${outcome.approved} rejected=${outcome.rejected} state=${outcome.state_checksum} tape=${outcome.tape_checksum} repeat_total=${total}\n")?
+    0
+}
+
+test "deterministic across runs" {
+    let tape = build_tape(42, 240)
+    let a = run_fork(42, 1600, tape)
+    let b = run_fork(42, 1600, tape)
+    assert a.pnl == b.pnl
+    assert a.state_checksum == b.state_checksum
+}
+
+test "zero treatment difference is exactly zero" {
+    let tape = build_tape(7, 240)
+    let a = run_fork(7, 1000, tape)
+    let b = run_fork(7, 1000, tape)
+    assert a.pnl - b.pnl == 0
+    assert a.state_checksum == b.state_checksum
+}
+
+test "tampered tape is rejected" {
+    let tape = build_tape(42, 240)
+    let expected = tape_checksum(tape)
+    let first = tape[0]
+    tape[0] = Event { asset: first.asset, shock: first.shock + 1, demand: first.demand }
+    assert !verify_tape(tape, expected)
+}
+
+test "treatment changes the outcome" {
+    let tape = build_tape(42, 240)
+    let a = run_fork(42, 1000, tape)
+    let b = run_fork(42, 1600, tape)
+    assert a.approved != b.approved || a.pnl != b.pnl
+}
