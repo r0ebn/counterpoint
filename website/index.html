@@ -6,92 +6,159 @@
 <title>Counterpoint — Safe counterfactual forks on Virtax</title>
 <meta name="description" content="Counterpoint forks one warm Virtax machine twice from identical memory, replays an identical tape, changes one treatment, and measures the effect with 91.97% lower variance across 30 real cluster pairs.">
 <style>
-:root{--bg:#070b12;--panel:#0d1420;--panel2:#111b2b;--line:#22314a;--text:#eef4ff;--muted:#a9b8d0;--accent:#5eead4;--accent2:#93c5fd;--warn:#fbbf24;--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(1100px 600px at 80% -10%,#12314a 0,transparent 60%),radial-gradient(900px 500px at -10% 20%,#1b2a52 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:3px solid var(--warn);outline-offset:3px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;backdrop-filter:blur(12px);background:rgba(7,11,18,.78);border-bottom:1px solid var(--line);z-index:5}
-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0}
-.logo{font-weight:800;letter-spacing:.02em;color:var(--text);text-decoration:none;font-size:1.1rem}
-.logo span{color:var(--accent)}
-.links{display:flex;gap:18px;flex-wrap:wrap}.links a{color:var(--muted);text-decoration:none;font-size:.95rem}.links a:hover{color:var(--text)}
-.hero{padding:84px 0 56px}
-.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;color:var(--accent);font-weight:700}
-h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;margin:.35em 0 .3em;max-width:14ch}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--muted);max-width:62ch}
-.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-block;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:700;border:1px solid var(--line);color:var(--text);background:var(--panel2)}
-.btn.primary{background:linear-gradient(90deg,#0d9488,#2563eb);border:none;color:#fff}
-.btn:hover{transform:translateY(-1px)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:44px 0 8px}
-.stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.stat b{display:block;font-size:2.1rem;line-height:1.1;color:var(--accent)}
-.stat span{color:var(--muted);font-size:.95rem}
-section{padding:54px 0;border-top:1px solid rgba(34,49,74,.6)}
-h2{font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.2;margin:0 0 14px}
-h3{margin:0 0 8px;font-size:1.12rem}
-p{color:var(--muted);max-width:72ch}strong{color:var(--text)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:24px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.card p{margin:0}
-.diagram{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-top:24px;overflow-x:auto}
-svg text{fill:var(--text);font:600 15px system-ui,sans-serif}svg .small{fill:var(--muted);font-size:12.5px;font-weight:500}
-.flow{stroke:var(--accent);stroke-width:2.5;fill:none;stroke-dasharray:7 6;animation:dash 1.6s linear infinite}
-.flow.blue{stroke:var(--accent2)}
+:root{--bg:#05080d;--bg2:#090f18;--panel:rgba(16,25,40,.72);--panel2:#0d1624;--line:rgba(94,234,212,.16);--line2:#22314a;--text:#f2f6fc;--muted:#a7b6cc;--teal:#5eead4;--teal2:#14b8a6;--amber:#fbbf24;--blood:#f43f5e;--blood2:#fb7185;--radius:20px;--mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:
+ radial-gradient(1000px 560px at 85% -5%,rgba(20,184,166,.16),transparent 60%),
+ radial-gradient(820px 520px at -10% 18%,rgba(244,63,94,.07),transparent 55%),
+ linear-gradient(180deg,var(--bg),var(--bg2) 40%,var(--bg))}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+ linear-gradient(rgba(94,234,212,.035) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(94,234,212,.035) 1px,transparent 1px);
+ background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px) saturate(1.4);background:rgba(5,8,13,.72);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0}
+.logo{font:800 1.12rem var(--mono);letter-spacing:-.02em;color:var(--text);text-decoration:none}
+.logo i{font-style:normal;color:var(--teal)}.logo .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:9px;box-shadow:0 0 12px var(--teal);animation:pulse 2.4s ease-in-out infinite;vertical-align:2px}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px var(--teal)}}
+.links{display:flex;gap:20px;flex-wrap:wrap}.links a{color:var(--muted);text-decoration:none;font-size:.93rem;font-weight:600;position:relative;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--teal);transition:width .3s cubic-bezier(.22,1,.36,1)}
+.links a:hover{color:var(--text)}.links a:hover::after{width:100%}
+.hero{padding:76px 0 40px}
+.eyebrow{font:700 .76rem var(--mono);text-transform:uppercase;letter-spacing:.22em;color:var(--teal);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--teal)}
+h1{font-size:clamp(2.9rem,7.4vw,5.6rem);line-height:.98;letter-spacing:-.035em;margin:.32em 0 .34em;max-width:13ch;font-weight:850;text-wrap:balance}
+h1 em{font-style:normal;color:var(--teal);text-shadow:0 0 34px rgba(94,234,212,.45)}
+h1 .thin{display:block;font-weight:250;color:var(--muted);letter-spacing:-.02em}
+.lede{font-size:clamp(1.06rem,2.2vw,1.32rem);color:var(--muted);max-width:60ch;line-height:1.7}
+.lede strong{color:var(--text)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:750;border:1px solid var(--line2);color:var(--text);background:rgba(16,25,40,.6);backdrop-filter:blur(8px);transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 10px 34px rgba(20,184,166,.22)}
+.btn.primary{background:linear-gradient(120deg,#0f766e,#14b8a6 55%,#2dd4bf);border:none;color:#04211c;box-shadow:0 8px 30px rgba(20,184,166,.35)}
+.btn.primary:hover{box-shadow:0 14px 42px rgba(20,184,166,.5)}
+.btn .arr{transition:transform .25s}.btn:hover .arr{transform:translateX(4px)}
+.stage{margin-top:52px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(180deg,rgba(20,32,52,.82),rgba(8,13,22,.92));backdrop-filter:blur(14px);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:15px 22px;border-bottom:1px solid var(--line);font:600 .8rem var(--mono);color:var(--muted)}
+.stage-head .live{color:var(--teal)}.stage-head .live::before{content:"● ";animation:pulse 2s infinite}
+#forkCanvas{display:block;width:100%;height:340px}
+.stage-foot{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:18px 22px 22px;border-top:1px solid var(--line)}
+.slider-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.slider-row label{font:700 .82rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:min(320px,58vw);height:6px;border-radius:99px;background:linear-gradient(90deg,var(--teal2),var(--amber),var(--blood));cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--teal2);box-shadow:0 0 0 5px rgba(94,234,212,.18),0 4px 14px rgba(0,0,0,.5);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--teal2)}
+#treatVal{font:800 1.25rem var(--mono);color:var(--amber);min-width:3.4ch}
+.illus{font-size:.82rem;color:var(--muted);max-width:34ch;margin:0;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px;margin:26px 0 10px}
+.stat{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;background:var(--panel);backdrop-filter:blur(12px);overflow:hidden;transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s}
+.stat::before{content:"";position:absolute;inset:0;background:radial-gradient(320px 160px at var(--mx,50%) var(--my,0%),rgba(94,234,212,.13),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.stat:hover{transform:translateY(-4px);border-color:rgba(94,234,212,.45)}.stat:hover::before{opacity:1}
+.stat b{display:block;font:800 clamp(2.2rem,4vw,2.9rem)/1.05 var(--mono);letter-spacing:-.03em;color:var(--teal)}
+.stat span{color:var(--muted);font-size:.94rem}
+section{padding:78px 0 10px}
+.sec-label{font:700 .74rem var(--mono);text-transform:uppercase;letter-spacing:.22em;color:var(--teal);margin:0 0 12px}
+h2{font-size:clamp(1.95rem,4.2vw,3rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 16px;max-width:24ch;text-wrap:balance}
+h3{margin:0 0 9px;font-size:1.14rem;letter-spacing:-.01em}
+p{color:var(--muted);max-width:72ch;font-size:1.04rem}strong{color:var(--text)}
+.reveal{opacity:0;transform:translateY(34px);filter:blur(7px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1),filter .9s}
+.reveal.in{opacity:1;transform:none;filter:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:16px;margin-top:28px}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:27px;background:var(--panel);backdrop-filter:blur(12px);overflow:hidden;transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s}
+.card::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(94,234,212,.55),transparent);opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(94,234,212,.4)}.card:hover::after{opacity:1}
+.card p{margin:0}.card .num{font:800 .82rem var(--mono);color:var(--teal);letter-spacing:.18em;display:block;margin-bottom:14px}
+.diagram{border:1px solid var(--line);border-radius:26px;padding:30px 26px 18px;margin-top:28px;overflow-x:auto;background:linear-gradient(180deg,rgba(20,32,52,.7),rgba(8,13,22,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+svg text{fill:var(--text);font:650 15px system-ui,sans-serif}svg .small{fill:var(--muted);font-size:12.5px;font-weight:500}
+.flow{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-dasharray:7 6;animation:dash 1.5s linear infinite;filter:drop-shadow(0 0 5px rgba(94,234,212,.6))}
+.flow.amber{stroke:var(--amber);filter:drop-shadow(0 0 5px rgba(251,191,36,.55))}
 @keyframes dash{to{stroke-dashoffset:-26}}
-@media (prefers-reduced-motion:reduce){.flow{animation:none}html{scroll-behavior:auto}}
-.bars{margin-top:26px;display:grid;gap:18px}
-.bar-row{display:grid;grid-template-columns:230px 1fr 130px;gap:14px;align-items:center}
-.bar-row label{color:var(--muted);font-size:.95rem}.bar-row output{font-weight:800;text-align:right}
-.track{height:30px;background:#0a101c;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.fill{height:100%;border-radius:999px}
-.fill.unpaired{width:100%;background:linear-gradient(90deg,#475569,#94a3b8)}
-.fill.paired{width:8.03%;min-width:14px;background:linear-gradient(90deg,#0d9488,var(--accent))}
-table{width:100%;border-collapse:collapse;margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--accent);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}td:last-child{text-align:right;font-weight:700}tr:last-child td{border-bottom:none}
-code{background:#0a101c;border:1px solid var(--line);border-radius:8px;padding:2px 7px;color:var(--accent);font-size:.92em}
-pre{background:#05080f;border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow-x:auto;color:#dbeafe}
+.bars{margin-top:32px;display:grid;gap:22px}
+.bar-row{display:grid;grid-template-columns:250px 1fr 140px;gap:16px;align-items:center}
+.bar-row label{color:var(--muted);font-size:.96rem}.bar-row output{font:800 1.3rem var(--mono);text-align:right}
+.track{height:34px;background:rgba(5,8,13,.8);border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.fill{height:100%;border-radius:999px;width:0;transition:width 1.7s cubic-bezier(.22,1,.36,1)}
+.fill.unpaired{background:repeating-linear-gradient(115deg,#3f4c63 0 14px,#54657f 14px 28px)}
+.fill.paired{background:linear-gradient(90deg,#0f766e,var(--teal));box-shadow:0 0 22px rgba(94,234,212,.65)}
+.bars.in .fill.unpaired{width:100%}.bars.in .fill.paired{width:8.03%;min-width:16px}
+table{width:100%;border-collapse:collapse;margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;backdrop-filter:blur(10px)}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(34,49,74,.75)}th{color:var(--teal);font:700 .78rem var(--mono);text-transform:uppercase;letter-spacing:.14em}
+td:last-child{text-align:right;font:750 1.02rem var(--mono)}tr:last-child td{border-bottom:none}
+tbody tr{transition:background .2s}tbody tr:hover{background:rgba(94,234,212,.05)}
+code{background:rgba(5,8,13,.85);border:1px solid var(--line2);border-radius:8px;padding:2px 8px;color:var(--teal);font-family:var(--mono);font-size:.9em}
+pre{background:#04070c;border:1px solid var(--line);border-radius:var(--radius);padding:24px;overflow-x:auto;color:#d7f5ee;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
 pre code{background:none;border:none;color:inherit;padding:0}
-.note{border-left:4px solid var(--warn);background:rgba(251,191,36,.07);padding:16px 20px;border-radius:0 14px 14px 0}
-footer{padding:44px 0 60px;border-top:1px solid var(--line);color:var(--muted)}
-@media(max-width:640px){.bar-row{grid-template-columns:1fr}.bar-row output{text-align:left}.links{display:none}.hero{padding-top:52px}th,td{padding:11px 12px}}
+.blood-zone{position:relative;border:1px solid rgba(244,63,94,.32);border-radius:26px;padding:38px;margin-top:10px;background:radial-gradient(700px 340px at 88% -10%,rgba(244,63,94,.16),transparent 60%),linear-gradient(180deg,rgba(32,14,22,.72),rgba(10,8,14,.92));overflow:hidden}
+.blood-zone .sec-label{color:var(--blood2)}
+.blood-zone h2 em{font-style:normal;color:var(--blood2);text-shadow:0 0 30px rgba(244,63,94,.5)}
+.blood-zone table{border-color:rgba(244,63,94,.28)}.blood-zone th{color:var(--blood2)}
+.blood-zone tbody tr:hover{background:rgba(244,63,94,.06)}
+.drop{position:absolute;right:34px;top:30px;width:15px;height:15px;background:linear-gradient(160deg,var(--blood2),#be123c);border-radius:0 50% 50% 50%;transform:rotate(45deg);box-shadow:0 0 26px rgba(244,63,94,.75);animation:drip 3.2s ease-in-out infinite}
+@keyframes drip{50%{transform:rotate(45deg) translate(3px,3px) scale(1.12)}}
+.note{border-left:4px solid var(--amber);background:rgba(251,191,36,.06);padding:16px 20px;border-radius:0 14px 14px 0}
+.big-quote{font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.3;letter-spacing:-.02em;color:var(--text);max-width:30ch;font-weight:700;margin:34px 0 6px}
+.big-quote em{font-style:normal;color:var(--teal)}
+footer{padding:56px 0 66px;margin-top:80px;border-top:1px solid var(--line);color:var(--muted);position:relative;z-index:1}
+footer a{font-weight:650}
+@media(max-width:720px){.links{display:none}.hero{padding-top:48px}#forkCanvas{height:270px}.stage-foot{grid-template-columns:1fr}.illus{text-align:left;max-width:none}.bar-row{grid-template-columns:1fr;gap:8px}.bar-row output{text-align:left}.blood-zone{padding:26px 20px}th,td{padding:11px 13px}section{padding-top:56px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow,.logo .dot,.drop{animation:none}.reveal{opacity:1;transform:none;filter:none;transition:none}.fill{transition:none}.btn,.card,.stat{transition:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav aria-label="Main">
-<a class="logo" href="#top">Counter<span>point</span></a>
+<a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>Counter<i>point</i></a>
 <div class="links"><a href="#how">How it works</a><a href="#results">Measured results</a><a href="#proxy">WhoIs proxy</a><a href="#blood">Blood guest</a><a href="#prior-art">Prior art</a></div>
 </nav></div></header>
 
 <main id="top" class="wrap">
 <div class="hero">
 <p class="eyebrow">Virtax Holiday Hackathon entry · team r0ebn</p>
-<h1>Safe counterfactual forks on <em>Virtax</em>.</h1>
-<p class="lede">What would have happened if exactly one decision had been different, and everything else had stayed the same? Counterpoint forks one warm, running Virtax machine twice from a single point. Both forks inherit identical memory and replay the identical event tape. One treatment differs, so the outcome difference measures that treatment, not restart noise.</p>
+<h1><span class="thin">One warm machine.</span>Two forks. One difference. <em>Virtax</em> holds the rest still.</h1>
+<p class="lede">What would have happened if exactly one decision had been different, and everything else had stayed the same? Counterpoint forks one warm, running Virtax machine twice from a single point. Both forks inherit <strong>identical memory</strong> and replay the <strong>identical event tape</strong>. One treatment differs, so the outcome difference measures that treatment, not restart noise.</p>
 <div class="cta">
-<a class="btn primary" href="https://github.com/r0ebn/counterpoint">Read the code</a>
+<a class="btn primary" href="https://github.com/r0ebn/counterpoint">Read the code <span class="arr" aria-hidden="true">→</span></a>
 <a class="btn" href="https://github.com/r0ebn/counterpoint/releases/download/v0.1.0-demo/counterpoint-demo.mp4">Watch the 2:23 demo</a>
 <a class="btn" href="https://github.com/r0ebn/counterpoint/blob/main/results/cluster-session2.json">Raw cluster data</a>
 </div>
-<div class="stats" aria-label="Headline measured results">
-<div class="stat"><b>0.0803</b><span>variance ratio, paired vs cross-seed unpaired, 30 real cluster pairs</span></div>
-<div class="stat"><b>91.97%</b><span>lower paired-difference variance</span></div>
-<div class="stat"><b>0.9241</b><span>paired outcome correlation</span></div>
-<div class="stat"><b>exactly 0</b><span>zero-treatment difference, equal final hashes</span></div>
+
+<div class="stage" aria-label="Live illustration of two forks diverging from one Virtax point">
+<div class="stage-head"><span class="live">FORK STAGE · IDENTICAL STATE + IDENTICAL TAPE</span><span id="stageReadout">A ×1.0 · B ×1.6 · Δ treatment only</span></div>
+<canvas id="forkCanvas" role="img" aria-label="Animated illustration: one timeline splits at a Virtax point into fork A and fork B, which then diverge by treatment while the event tape stays identical."></canvas>
+<div class="stage-foot">
+<div class="slider-row">
+<label for="treat">Treatment B</label>
+<input id="treat" type="range" min="1" max="2.2" step="0.05" value="1.6" aria-describedby="treatNote">
+<output id="treatVal" for="treat">×1.60</output>
+</div>
+<p class="illus" id="treatNote">Illustration only. Drag to see divergence grow with treatment distance. Measured data is below, unchanged.</p>
 </div>
 </div>
 
-<section id="problem">
-<h2>The problem: warm state is the confound</h2>
+<div class="stats" aria-label="Headline measured results">
+<div class="stat reveal"><b data-count="0.0803" data-dec="4">0.0803</b><span>variance ratio, paired vs cross-seed unpaired, 30 real cluster pairs</span></div>
+<div class="stat reveal d1"><b><span data-count="91.97" data-dec="2">91.97</span>%</b><span>lower paired-difference variance</span></div>
+<div class="stat reveal d2"><b data-count="0.9241" data-dec="4">0.9241</b><span>paired outcome correlation</span></div>
+<div class="stat reveal d3"><b>exactly 0</b><span>zero-treatment difference, equal final hashes</span></div>
+</div>
+</div>
+
+<section id="problem" class="reveal">
+<p class="sec-label">01 · The problem</p>
+<h2>Warm state is the confound</h2>
 <p>A pricing or risk process carries state that exists only in memory: the current book, a feature cache, a pending-order queue, a userspace RNG. Restart it twice and the two runs differ before your experiment starts. A disk snapshot loses the warm state entirely. Comparing two independent restarts mostly compares noise, so a real treatment effect drowns in variance and teams either over-run experiments or trust a lucky difference.</p>
 <p>Scientific simulation solved this with <strong>common random numbers</strong>: hold every random draw fixed, change one factor. Counterpoint moves that estimator onto live process state that only a Virtax point can freeze, memory included.</p>
+<p class="big-quote">Restart noise is not signal. <em>Freeze the memory, fork the future.</em></p>
 </section>
 
 <section id="how">
-<h2>How it works</h2>
-<p>One invariant, checked rather than claimed: <strong>two forks start from identical state and an identical tape, differ only in treatment, and the real credential never exists in either fork's memory, disk, environment, or point.</strong></p>
-<div class="diagram" role="img" aria-label="Diagram: one warm machine is captured as a Virtax point, forked into A with treatment 1.0 and B with treatment 1.6, both replay the same tape, and a verifier compares hashes before the paired difference counts.">
+<p class="sec-label reveal">02 · Mechanism</p>
+<h2 class="reveal">How it works</h2>
+<p class="reveal">One invariant, checked rather than claimed: <strong>two forks start from identical state and an identical tape, differ only in treatment, and the real credential never exists in either fork's memory, disk, environment, or point.</strong></p>
+<div class="diagram reveal" role="img" aria-label="Diagram: one warm machine is captured as a Virtax point, forked into A with treatment 1.0 and B with treatment 1.6, both replay the same tape, and a verifier compares hashes before the paired difference counts.">
 <svg viewBox="0 0 980 330" width="100%" height="auto" aria-hidden="true">
 <rect x="20" y="120" width="200" height="90" rx="16" fill="#111b2b" stroke="#22314a"/>
 <text x="120" y="158" text-anchor="middle">Warm machine</text>
@@ -101,31 +168,32 @@ footer{padding:44px 0 60px;border-top:1px solid var(--line);color:var(--muted)}
 <text x="415" y="158" text-anchor="middle">Virtax point</text>
 <text x="415" y="182" text-anchor="middle" class="small">memory frozen · 0.214 s median</text>
 <path class="flow" d="M500 140 C580 110 620 80 700 70"/>
-<path class="flow blue" d="M500 190 C580 220 620 250 700 260"/>
+<path class="flow amber" d="M500 190 C580 220 620 250 700 260"/>
 <rect x="700" y="25" width="260" height="90" rx="16" fill="#111b2b" stroke="#5eead4"/>
 <text x="830" y="62" text-anchor="middle">Fork A · treatment 1.0</text>
 <text x="830" y="86" text-anchor="middle" class="small">identical tape · egress none</text>
-<rect x="700" y="215" width="260" height="90" rx="16" fill="#111b2b" stroke="#93c5fd"/>
+<rect x="700" y="215" width="260" height="90" rx="16" fill="#111b2b" stroke="#fbbf24"/>
 <text x="830" y="252" text-anchor="middle">Fork B · treatment 1.6</text>
 <text x="830" y="276" text-anchor="middle" class="small">identical tape · egress none</text>
 <text x="490" y="318" text-anchor="middle" class="small">Verifier compares initial-state and tape hashes before any result counts</text>
 </svg>
 </div>
 <div class="grid">
-<div class="card"><h3>1. Freeze live memory</h3><p>The warm workload is captured as a Virtax point. Median point-ready time across the 30-pair run was 0.214 s, p95 0.220 s.</p></div>
-<div class="card"><h3>2. Fork twice, change one thing</h3><p>Forks A and B start from the same point on an isolated network with egress none. A gets risk-limit multiplier 1.0, B gets 1.6. Median fork create with wait was 0.123 s.</p></div>
-<div class="card"><h3>3. Verify, then count</h3><p>Initial-state and tape hashes must match or the pair is rejected. A one-byte tampered tape fails verification. Zero treatment returns exactly zero difference.</p></div>
+<div class="card reveal"><span class="num">STEP 01</span><h3>Freeze live memory</h3><p>The warm workload is captured as a Virtax point. Median point-ready time across the 30-pair run was 0.214 s, p95 0.220 s.</p></div>
+<div class="card reveal d1"><span class="num">STEP 02</span><h3>Fork twice, change one thing</h3><p>Forks A and B start from the same point on an isolated network with egress none. A gets risk-limit multiplier 1.0, B gets 1.6. Median fork create with wait was 0.123 s.</p></div>
+<div class="card reveal d2"><span class="num">STEP 03</span><h3>Verify, then count</h3><p>Initial-state and tape hashes must match or the pair is rejected. A one-byte tampered tape fails verification. Zero treatment returns exactly zero difference.</p></div>
 </div>
 </section>
 
 <section id="results">
-<h2>Measured on a real Virtax cluster</h2>
-<p>Virtax 0.1.21, single node nested in a boxd machine, 26 December 2026. Thirty of thirty pairs completed with zero cleanup errors. The unpaired baseline is labelled honestly: treatment A from one seed against treatment B from the next seed, independent warm states.</p>
-<div class="bars" aria-label="Variance comparison chart">
+<p class="sec-label reveal">03 · Evidence</p>
+<h2 class="reveal">Measured on a real Virtax cluster</h2>
+<p class="reveal">Virtax 0.1.21, single node nested in a boxd machine, 26 December 2026. Thirty of thirty pairs completed with zero cleanup errors. The unpaired baseline is labelled honestly: treatment A from one seed against treatment B from the next seed, independent warm states.</p>
+<div class="bars reveal" id="varianceBars" aria-label="Variance comparison chart">
 <div class="bar-row"><label>Cross-seed unpaired difference variance</label><div class="track"><div class="fill unpaired"></div></div><output>2,829,791</output></div>
 <div class="bar-row"><label>Paired difference variance</label><div class="track"><div class="fill paired"></div></div><output>227,304</output></div>
 </div>
-<table>
+<table class="reveal">
 <thead><tr><th>Measurement</th><th>Result</th></tr></thead>
 <tbody>
 <tr><td>Completed pairs</td><td>30 of 30</td></tr>
@@ -139,21 +207,25 @@ footer{padding:44px 0 60px;border-top:1px solid var(--line);color:var(--muted)}
 <tr><td>Direct egress from fork</td><td>blocked</td></tr>
 </tbody>
 </table>
-<p>Every number above is reproducible from the published raw JSON with <code>npm run verify</code>. The separate local fixture, 60 pairs with variance ratio 0.0717, proves the logic without a cluster and is never mixed into the cluster claim.</p>
+<p class="reveal">Every number above is reproducible from the published raw JSON with <code>npm run verify</code>. The separate local fixture, 60 pairs with variance ratio 0.0717, proves the logic without a cluster and is never mixed into the cluster claim.</p>
 </section>
 
 <section id="proxy">
-<h2>Identical memory, distinct identity, no secret in the point</h2>
-<p>Experiments often need real APIs, but a credential baked into warm memory would be copied into every point and fork. Counterpoint forks hold only a worthless dummy. A Virtax host service identifies the calling fork through <strong>WhoIs</strong>, checks per-fork policy, and injects the real credential outside the machine from a secret-store reference.</p>
+<p class="sec-label reveal">04 · Shield</p>
+<h2 class="reveal">Identical memory, distinct identity, no secret in the point</h2>
+<p class="reveal">Experiments often need real APIs, but a credential baked into warm memory would be copied into every point and fork. Counterpoint forks hold only a worthless dummy. A Virtax host service identifies the calling fork through <strong>WhoIs</strong>, checks per-fork policy, and injects the real credential outside the machine from a secret-store reference.</p>
 <div class="grid">
-<div class="card"><h3>Same dummy, different scope</h3><p>Fork A could read but not write. Fork B could write. The dummy was identical; identity carried the authority.</p></div>
-<div class="card"><h3>Stolen dummy rejected</h3><p>An unregistered machine presenting the same dummy was rejected as an unknown identity, and a wrong dummy was rejected outright.</p></div>
-<div class="card"><h3>Revoke one, keep the other</h3><p>After fork A's policy was revoked, its next request was rejected while fork B kept working. The test credential appeared in neither fork nor point metadata.</p></div>
+<div class="card reveal"><span class="num">WHOIS · SCOPE</span><h3>Same dummy, different scope</h3><p>Fork A could read but not write. Fork B could write. The dummy was identical; identity carried the authority.</p></div>
+<div class="card reveal d1"><span class="num">WHOIS · REJECT</span><h3>Stolen dummy rejected</h3><p>An unregistered machine presenting the same dummy was rejected as an unknown identity, and a wrong dummy was rejected outright.</p></div>
+<div class="card reveal d2"><span class="num">WHOIS · REVOKE</span><h3>Revoke one, keep the other</h3><p>After fork A's policy was revoked, its next request was rejected while fork B kept working. The test credential appeared in neither fork nor point metadata.</p></div>
 </div>
 </section>
 
 <section id="blood">
-<h2>Optional Blood guest: a 160 KB fork workload</h2>
+<div class="blood-zone reveal">
+<span class="drop" aria-hidden="true"></span>
+<p class="sec-label">05 · Optional guest</p>
+<h2>Optional <em>Blood</em> guest: a 160 KB fork workload</h2>
 <p>The deterministic workload is also ported to <a href="https://github.com/anomalyco/blood">Blood</a>, pinned to compiler 0.0.25, as an optional native guest beside the Node path. Scaled-integer arithmetic makes its output bit-identical across runs and exactly equal to an independent Node implementation: seed 42 gives pnl 1070522 at treatment 1.0 and 1498926 at 1.6. Four Blood tests cover determinism, zero treatment, tamper rejection, and treatment effect.</p>
 <table>
 <thead><tr><th>Guest workload</th><th>Result</th></tr></thead>
@@ -165,9 +237,11 @@ footer{padding:44px 0 60px;border-top:1px solid var(--line);color:var(--muted)}
 </tbody>
 </table>
 <p class="note">Blood is early pre-alpha with no compatibility promise before 1.0, and its crypto and TLS are unaudited. Counterpoint uses neither. The Blood guest is optional, never a requirement for judges, and changes no measured cluster claim.</p>
+</div>
 </section>
 
-<section id="run">
+<section id="run" class="reveal">
+<p class="sec-label">06 · Reproduce</p>
 <h2>Run it</h2>
 <p>Local proof from a fresh clone, Node 22 or later, no cluster touched:</p>
 <pre><code>git clone https://github.com/r0ebn/counterpoint
@@ -178,10 +252,12 @@ npm run verify</code></pre>
 <p>The cluster path, operator prerequisites, and the 30-pair session runner are documented in the <a href="https://github.com/r0ebn/counterpoint#quickstart-cluster">README</a>, including the honest limits: the proxy image must be pullable by workers, and host-service installation is an operator action.</p>
 </section>
 
-<section id="prior-art">
+<section id="prior-art" class="reveal">
+<p class="sec-label">07 · Honest scope</p>
 <h2>Prior art and the narrow claim</h2>
 <p>Counterfactual forking is not empty ground, and Counterpoint does not claim it is. Multiverse explores live counterfactual forking and debugging, Twin compares machine copies that differ by a key, MITOSIS searches speculative futures from one point, RewindLens replays event subsets on forks to isolate failure causes, and mutfork forks a seeded machine per mutation test. WhoIs-bound secret proxying has prior art in vx-branch and kiln, and egress proxies holding the real key outside the machine exist too, such as Viltrum.</p>
 <p>The narrow, measured claim is the <strong>paired estimator</strong>: identical live memory, identical event tape, exactly one treatment difference, hash verification before counting, zero treatment giving exactly zero, and a 30-pair real-cluster variance ratio of 0.0803 against a labelled cross-seed unpaired baseline, with the WhoIs proxy integrated so real APIs can be used without placing the real credential in the point.</p>
+<p class="big-quote">Same past. Same tape. <em>One changed decision, measured.</em></p>
 </section>
 </main>
 
@@ -189,5 +265,135 @@ npm run verify</code></pre>
 <p><strong>Counterpoint</strong> · team r0ebn · MIT license · built during the Virtax Holiday Hackathon on Virtax machines, points, networks, egress rules, host services, WhoIs, and secret-store references.</p>
 <p><a href="https://github.com/r0ebn/counterpoint">Repository</a> · <a href="https://github.com/r0ebn/counterpoint/releases/tag/v0.1.0-demo">Demo release</a> · <a href="https://github.com/r0ebn/counterpoint/blob/main/results/cluster-revoke-control.json">Revoke control data</a> · <a href="https://virtax.dev/hackathon/">Virtax hackathon</a></p>
 </div></footer>
+
+<script>
+(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Scroll reveal + count-up + bars (animation-on-scroll pattern, IntersectionObserver) */
+function countUp(el){
+  var target=parseFloat(el.getAttribute("data-count")),dec=parseInt(el.getAttribute("data-dec")||"0",10);
+  if(reduced){el.textContent=target.toFixed(dec);return;}
+  var t0=null,dur=1600;
+  function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur);var e=1-Math.pow(1-k,4);
+    el.textContent=(target*e).toFixed(dec);if(k<1)requestAnimationFrame(step);else el.textContent=target.toFixed(dec);}
+  requestAnimationFrame(step);
+}
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(!en.isIntersecting)return;
+    en.target.classList.add("in");
+    en.target.querySelectorAll("[data-count]").forEach(countUp);
+    if(en.target.hasAttribute("data-count"))countUp(en.target);
+    io.unobserve(en.target);
+  });
+},{threshold:0.18,rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".reveal,#varianceBars").forEach(function(el){io.observe(el);});
+/* Stat spotlight follows pointer */
+document.querySelectorAll(".stat").forEach(function(card){
+  card.addEventListener("pointermove",function(ev){
+    var r=card.getBoundingClientRect();
+    card.style.setProperty("--mx",((ev.clientX-r.left)/r.width*100)+"%");
+    card.style.setProperty("--my",((ev.clientY-r.top)/r.height*100)+"%");
+  });
+});
+/* Fork stage canvas: one timeline, identical tape ticks, divergence by treatment */
+var canvas=document.getElementById("forkCanvas"),ctx=canvas.getContext("2d");
+var slider=document.getElementById("treat"),out=document.getElementById("treatVal"),readout=document.getElementById("stageReadout");
+var treatment=parseFloat(slider.value),shown=treatment,W=0,H=0,dpr=1,phase=0,running=true;
+var particles=[];
+for(var i=0;i<70;i++)particles.push({x:Math.random(),y:Math.random(),s:Math.random()*1.6+.4,v:Math.random()*.00022+.00006});
+function resize(){
+  dpr=Math.min(2,window.devicePixelRatio||1);
+  W=canvas.clientWidth;H=canvas.clientHeight;
+  canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function tapeY(x,mid,amp,seed){
+  return mid+Math.sin(x*0.011+seed)*amp+Math.sin(x*0.027+seed*2.1)*amp*.45+Math.sin(x*0.052+seed)*amp*.18;
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  var mid=H*0.52,forkX=W*0.34,endX=W-46,startX=38;
+  /* particles */
+  ctx.fillStyle="rgba(94,234,212,.35)";
+  particles.forEach(function(p){
+    p.y-=p.v;if(p.y<0)p.y=1;
+    ctx.globalAlpha=.16+p.s*.22;ctx.beginPath();ctx.arc(p.x*W,p.y*H,p.s,0,7);ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  /* grid baseline */
+  ctx.strokeStyle="rgba(94,234,212,.10)";ctx.lineWidth=1;ctx.setLineDash([3,7]);
+  ctx.beginPath();ctx.moveTo(startX,mid);ctx.lineTo(endX,mid);ctx.stroke();ctx.setLineDash([]);
+  var diverge=Math.max(0,shown-1); /* 0 at x1.0 */
+  function path(color,glow,ampScale,offset,seed,width){
+    ctx.beginPath();
+    for(var x=startX;x<=endX;x+=3){
+      var t=Math.max(0,(x-forkX)/(endX-forkX));
+      var ease=t*t*(3-2*t);
+      var y=tapeY(x,mid,13,seed)+offset*ease;
+      var wob=Math.sin(x*0.02-phase*2+seed)*2.2*ease;
+      if(x===startX)ctx.moveTo(x,y+wob);else ctx.lineTo(x,y+wob);
+    }
+    ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin="round";
+    ctx.shadowColor=glow;ctx.shadowBlur=13;ctx.stroke();ctx.shadowBlur=0;
+  }
+  /* shared past: one line into the point */
+  ctx.beginPath();
+  for(var x=startX;x<=forkX;x+=3){var y=tapeY(x,mid,13,1.7);if(x===startX)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
+  ctx.strokeStyle="#e8f6f2";ctx.lineWidth=3;ctx.shadowColor="rgba(255,255,255,.7)";ctx.shadowBlur=10;ctx.stroke();ctx.shadowBlur=0;
+  /* forks: same tape shape, B offset grows with treatment */
+  var gap=H*0.30*diverge;
+  path("#5eead4","rgba(94,234,212,.8)",1,-H*0.10,1.7,3.2);
+  path("#fbbf24","rgba(251,191,36,.8)",1,-H*0.10+gap,1.7,3.2);
+  /* tape ticks: identical on both forks */
+  ctx.fillStyle="rgba(232,246,242,.85)";
+  for(var k=0;k<9;k++){
+    var tx=forkX+26+k*((endX-forkX-50)/8);
+    var t2=Math.max(0,(tx-forkX)/(endX-forkX)),e2=t2*t2*(3-2*t2);
+    var base=tapeY(tx,mid,13,1.7);
+    ctx.beginPath();ctx.arc(tx,base-H*0.10*e2,2.6,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(tx,base+(-H*0.10+gap)*e2,2.6,0,7);ctx.fill();
+  }
+  /* point node */
+  var py=tapeY(forkX,mid,13,1.7),pr=9+Math.sin(phase*2.4)*1.6;
+  var grad=ctx.createRadialGradient(forkX,py,0,forkX,py,44);
+  grad.addColorStop(0,"rgba(94,234,212,.5)");grad.addColorStop(1,"rgba(94,234,212,0)");
+  ctx.fillStyle=grad;ctx.beginPath();ctx.arc(forkX,py,44,0,7);ctx.fill();
+  ctx.fillStyle="#06231e";ctx.strokeStyle="#5eead4";ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.arc(forkX,py,pr,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#5eead4";ctx.beginPath();ctx.arc(forkX,py,3.4,0,7);ctx.fill();
+  /* labels */
+  ctx.font="700 12px ui-monospace,Menlo,monospace";ctx.textAlign="left";
+  ctx.fillStyle="#a7b6cc";ctx.fillText("WARM MACHINE",startX,34);
+  ctx.fillStyle="#5eead4";ctx.textAlign="center";ctx.fillText("VIRTAX POINT",forkX,34);
+  ctx.fillStyle="#a7b6cc";ctx.fillText("identical memory frozen",forkX,52);
+  var endBase=tapeY(endX,mid,13,1.7);
+  ctx.textAlign="right";
+  ctx.fillStyle="#5eead4";ctx.fillText("FORK A ×1.0",endX,endBase-H*0.10-16);
+  ctx.fillStyle="#fbbf24";ctx.fillText("FORK B ×"+shown.toFixed(2),endX,endBase-H*0.10+gap+30);
+  ctx.fillStyle="rgba(167,182,204,.9)";ctx.textAlign="center";
+  ctx.fillText("● identical tape ticks on both forks",W/2,H-14);
+}
+function frame(){
+  phase+=0.016;
+  shown+=(treatment-shown)*0.09;
+  draw();
+  if(running&&!reduced)requestAnimationFrame(frame);
+}
+slider.addEventListener("input",function(){
+  treatment=parseFloat(slider.value);
+  out.textContent="×"+treatment.toFixed(2);
+  readout.textContent="A ×1.0 · B ×"+treatment.toFixed(2)+" · Δ treatment only";
+  if(reduced){shown=treatment;draw();}
+});
+window.addEventListener("resize",function(){resize();draw();});
+document.addEventListener("visibilitychange",function(){
+  running=!document.hidden;
+  if(running&&!reduced)requestAnimationFrame(frame);
+});
+resize();
+if(reduced){shown=treatment;draw();}else requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
