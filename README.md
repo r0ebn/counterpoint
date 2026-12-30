@@ -3,7 +3,7 @@
 **Safe counterfactual forks on Virtax.**
 
 [Visit the live website](https://counterpoint-eta.vercel.app) ·
-[Watch the 2:23 demo video](https://github.com/r0ebn/counterpoint/releases/download/v0.1.0-demo/counterpoint-demo.mp4)
+[Watch the 2:01 live demo video](https://github.com/r0ebn/counterpoint/releases/download/v0.1.0-demo/counterpoint-demo.mp4)
 
 What would have happened if exactly one decision had been different, and
 everything else had stayed the same?
@@ -267,7 +267,8 @@ explores live counterfactual forking and debugging, Twin compares machine
 copies that differ by a key, MITOSIS searches speculative futures from
 one point, RewindLens replays event subsets on forks to isolate which
 events a failure needs, and mutfork forks a seeded machine per mutation
-test. None of those estimates a treatment effect from paired forks with
+test, and xorath forks eight VMs from one point and publishes the
+winning branch. None of those estimates a treatment effect from paired forks with
 identical state and tape. WhoIs-bound secret proxying also has prior art
 in vx-branch and kiln, and egress proxies that hold the real key outside
 the machine exist too, such as Viltrum; Counterpoint's proxy is a
