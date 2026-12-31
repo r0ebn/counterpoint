@@ -89,6 +89,11 @@ table{width:100%;border-collapse:collapse;margin-top:30px;background:var(--panel
 th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(34,49,74,.75)}th{color:var(--teal);font:700 .78rem var(--mono);text-transform:uppercase;letter-spacing:.14em}
 td:last-child{text-align:right;font:750 1.02rem var(--mono)}tr:last-child td{border-bottom:none}
 tbody tr{transition:background .2s}tbody tr:hover{background:rgba(94,234,212,.05)}
+.table-scroll{overflow-x:auto;border-radius:var(--radius)}
+.compare{min-width:760px}.compare td:last-child{text-align:left;font:inherit;color:var(--muted)}
+.compare td{color:var(--muted);vertical-align:top}.compare td:first-child{color:var(--text);font-weight:700}
+.compare tr.us td{background:rgba(94,234,212,.07);color:var(--text)}
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:16px;margin-top:28px}
 code{background:rgba(5,8,13,.85);border:1px solid var(--line2);border-radius:8px;padding:2px 8px;color:var(--teal);font-family:var(--mono);font-size:.9em}
 pre{background:#04070c;border:1px solid var(--line);border-radius:var(--radius);padding:24px;overflow-x:auto;color:#d7f5ee;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
 pre code{background:none;border:none;color:inherit;padding:0}
@@ -273,8 +278,24 @@ npm run verify</code></pre>
 <section id="prior-art" class="reveal">
 <p class="sec-label">07 · Honest scope</p>
 <h2>Prior art and the narrow claim</h2>
-<p>Counterfactual forking is not empty ground, and Counterpoint does not claim it is. Multiverse explores live counterfactual forking and debugging, Twin compares machine copies that differ by a key, MITOSIS searches speculative futures from one point, RewindLens replays event subsets on forks to isolate failure causes, and mutfork forks a seeded machine per mutation test. WhoIs-bound secret proxying has prior art in vx-branch and kiln, and egress proxies holding the real key outside the machine exist too, such as Viltrum.</p>
+<p>Counterfactual forking is not empty ground, and Counterpoint does not claim it is. Multiverse explores live counterfactual forking and debugging, Twin compares machine copies that differ by a key, MITOSIS searches speculative futures from one point, RewindLens replays event subsets on forks to isolate failure causes, mutfork forks a seeded machine per mutation test, and xorath forks eight VMs from one point and publishes the winning branch. WhoIs-bound secret proxying has prior art in vx-branch and kiln, and egress proxies holding the real key outside the machine exist too, such as Viltrum.</p>
+<p>Neighbouring hackathon projects copy a machine to test a migration, inject a crash, or scale a live workload, and several go deeper into the platform than Counterpoint does. Counterpoint asks a different question of the same primitive: not "can I copy this machine?" but "what did this one change cause?"</p>
+<div class="table-scroll"><table class="compare">
+<thead><tr><th>Approach</th><th>Fork is for</th><th>Held fixed</th><th>You learn</th></tr></thead>
+<tbody>
+<tr><td>Database fork</td><td>Test a migration on a copy of a running database</td><td>Database state at fork time</td><td>Whether the migration survives real data, locks, warm buffers</td></tr>
+<tr><td>Fault injection</td><td>Crash at each step, check recovery</td><td>Workload and crash schedule</td><td>Whether recovery holds at every failure point</td></tr>
+<tr><td>Live autoscaling</td><td>More memory and CPU for a running machine</td><td>The running process itself</td><td>Whether capacity follows demand without a restart</td></tr>
+<tr class="us"><td>Counterpoint</td><td>Measure the effect of one changed parameter</td><td>Identical memory, identical tape, hash-verified, one treatment differs</td><td>The treatment effect, zero control exactly 0, variance ratio 0.0803</td></tr>
+</tbody>
+</table></div>
+<p>They copy the machine. Counterpoint measures one change against a control that must return exactly zero.</p>
 <p>The narrow, measured claim is the <strong>paired estimator</strong>: identical live memory, identical event tape, exactly one treatment difference, hash verification before counting, zero treatment giving exactly zero, and a 30-pair real-cluster variance ratio of 0.0803 against a labelled cross-seed unpaired baseline, with the WhoIs proxy integrated so real APIs can be used without placing the real credential in the point.</p>
+<div class="limits">
+<div class="card"><span class="num">NOT CLAIMED</span><h3>Synthetic workload, pinned version</h3><p>The workload is a pricing/risk model, not a production system, and cluster evidence was measured on Virtax 0.1.21. Later releases are not claimed compatible until a new session measures them.</p></div>
+<div class="card"><span class="num">FAILURE MODE</span><h3>When pairing breaks</h3><p>If the arms need different inputs, or the process reads wall-clock time or live external state, identical memory is not enough. The verifier rejects mismatched hashes, and the zero control exposes the leak by returning non-zero.</p></div>
+<div class="card"><span class="num">OPERATOR STEP</span><h3>Proxy image registry</h3><p>The proxy image build is proven, but pushing it to a worker-pullable registry and editing cluster configuration remain operator actions. Counterpoint does not pretend otherwise.</p></div>
+</div>
 <p class="big-quote">Same past. Same tape. <em>One changed decision, measured.</em></p>
 </section>
 </main>

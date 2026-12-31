@@ -27,6 +27,54 @@ policy, and injects the real credential outside the machine.
 
 ![Counterpoint architecture](docs/architecture.svg)
 
+## Judges: five-minute path
+
+1. Run the local proof from a fresh clone. It touches no cluster:
+
+   ```sh
+   bash scripts/install.sh --fake
+   npm test
+   npm run verify
+   ```
+
+2. Read the one number that matters. Across 30 real Virtax cluster
+   pairs, paired difference variance was 227,304 against 2,829,791 for
+   a labelled cross-seed unpaired baseline: **variance ratio 0.0803**,
+   91.97 percent lower, correlation 0.9241. `npm run verify` recomputes
+   it from the raw data in `results/cluster-session2.json`. Zero
+   treatment differed by exactly zero.
+3. Why a plain fork is not enough: forking a machine gives you two
+   copies, but a copy alone does not estimate anything. Counterpoint
+   turns the fork into an estimator by holding three things fixed and
+   verifying them by hash before counting: identical live memory,
+   identical event tape, and exactly one treatment difference. The
+   zero-treatment control returning exactly zero is the proof that the
+   measured difference is treatment, not fork noise.
+4. Honest bounds, up front: the workload is a synthetic pricing/risk
+   model, not a production system; cluster evidence was measured on
+   Virtax 0.1.21, the version pinned throughout this repo; and the
+   secrets-proxy image still needs an operator to push it to a
+   worker-pullable registry. Details in
+   [Limits and failure modes](#limits-and-failure-modes).
+
+## How this differs from neighbouring fork projects
+
+Other entries copy a machine to test a migration, inject a crash,
+clone a classroom, or scale a live workload. Those are valuable, and
+several go deeper into the platform than Counterpoint does.
+Counterpoint asks a different question of the same primitive: not
+"can I copy this machine?" but "what did this one change cause?"
+
+| Approach | What the fork is for | What is held fixed | What you learn |
+| --- | --- | --- | --- |
+| Database fork (Dryfork, WarmBranch style) | Test a migration or branch on a copy of a running database | The database state at fork time | Whether the migration survives real data, locks, and warm buffers |
+| Fault injection (Aftershock style) | Crash the system at each step and check recovery | The workload and crash schedule | Whether recovery holds at every failure point |
+| Live autoscaling (Headroom style) | Give a running machine more memory and CPU, then take it back | The running process itself | Whether capacity can follow demand without a restart |
+| **Counterpoint** | **Measure the effect of one changed parameter** | **Identical memory, identical tape, hash-verified, one treatment differs** | **The treatment effect itself, with a zero control and 0.0803 variance ratio** |
+
+They copy the machine. Counterpoint measures one change against a
+control that must return exactly zero.
+
 ## The invariant
 
 > Two forks start from identical state and an identical tape, differ only
@@ -297,23 +345,58 @@ one-command integration installer, and the 30-pair cluster session
 runner, and the optional Blood native guest port. Virtax itself, its SDK, points, forks, host services, and WhoIs
 are the platform this builds on.
 
-## Honest limits
+## Limits and failure modes
+
+What is measured, and what is not claimed:
 
 - Thirty real cluster pairs, zero treatment, tamper rejection, egress
   blocking, WhoIs scope, wrong-dummy rejection, and policy revoke are
-  measured, with raw JSON in `results/`. The proxy image build is also
-  proven: Node 22 glibc, pinned SDK 0.1.21, 86,467,626 bytes. Pushing
-  that image to a worker-pullable registry remains an operator step.
-- The workload is a risk/pricing model, not a production trading system.
-  The harness is generic: any process whose warm state matters can be
-  paired the same way.
+  measured on Virtax 0.1.21, with raw JSON in `results/`. Later Virtax
+  releases exist; compatibility with them is not claimed until a new
+  cluster session measures it. The SDK, installer, and evidence stay
+  pinned to 0.1.21 so the published numbers remain reproducible.
+- The workload is a synthetic risk/pricing model, not a production
+  trading system and not a production database. The harness is generic,
+  any process whose warm state matters can be paired the same way, but
+  the 0.0803 ratio belongs to this workload and this tape. A workload
+  whose outcome barely depends on warm state would show a ratio near 1,
+  and Counterpoint would report that honestly rather than hide it.
+- Counterfactual forking, WhoIs secret proxying, and egress proxies all
+  have prior art, listed above. Counterpoint claims none of them first.
+  The claim is only the measured paired estimator integrated with the
+  safety layer.
+
+When the paired estimator does not apply:
+
+- If the treatment cannot be expressed as one parameter change on an
+  identical tape, for example when the two arms must receive different
+  inputs, the pairing breaks and the verifier rejects mismatched tape
+  hashes instead of counting a confounded pair.
+- If the process reads wall-clock time, unseeded randomness, or live
+  external state that differs between forks, identical memory is not
+  enough. The tape and userspace RNG must capture every input, or the
+  zero-treatment control will expose the leak by returning non-zero.
+- If forks can reach the network directly, outside state re-enters the
+  experiment. That is why forks run with egress none and API access
+  goes only through the WhoIs proxy.
+- A single pair proves the mechanism, not the effect size. The variance
+  claim needs the 30-pair run and the labelled cross-seed baseline;
+  with fewer pairs the ratio is an anecdote.
+
+Operator steps that remain manual:
+
+- The proxy image build is proven: Node 22 glibc, pinned SDK 0.1.21,
+  86,467,626 bytes. Pushing that image to a registry the workers can
+  pull from remains an operator step; a local-only tag is enough for
+  dry checks, not for a fresh worker. The installer does it in one
+  command when given registry credentials, see Quickstart, cluster.
+- Host-service installation edits `cluster.toml` and is an operator
+  action. Counterpoint does not pretend a developer API key can change
+  cluster configuration.
 - The proxy protects the credential from the point and forks. It does
-  not make an authorized fork's API responses safe to leak; policy scope
-  is the control for that.
-- Host-service installation is an operator action. Counterpoint does not
-  pretend a developer API key can change `cluster.toml`.
-- The proxy image must be pullable by workers. A local-only image tag is
-  enough for dry checks, not for a fresh worker.
+  not make an authorized fork's API responses safe to leak; per-fork
+  policy scope is the control for that, and revoking a fork is the
+  kill switch.
 
 ## License
 
