@@ -36,6 +36,7 @@ policy, and injects the real credential outside the machine.
    ```sh
    git clone https://github.com/r0ebn/counterpoint
    cd counterpoint
+   npm ci
    npm run verify
    npm test
    ```
