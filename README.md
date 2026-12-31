@@ -29,13 +29,24 @@ policy, and injects the real credential outside the machine.
 
 ## Judges: five-minute path
 
-1. Run the local proof from a fresh clone. It touches no cluster:
+1. Verify in under 60 seconds from a fresh clone. The proof suite and
+   verifier use only the Node standard library, so no install step and
+   no cluster are needed:
 
    ```sh
-   bash scripts/install.sh --fake
-   npm test
+   git clone https://github.com/r0ebn/counterpoint
+   cd counterpoint
    npm run verify
+   npm test
    ```
+
+   Expected: `npm run verify` prints the mean paired difference with
+   its 95 percent confidence interval, the variance ratio with its
+   bootstrap interval, then PASS lines for 30 pairs, ratio 0.0803,
+   correlation 0.9241, zero treatment exactly 0, and the revoke
+   control. `npm test` reports 17 tests passing, 0 failing. The full
+   installer proof, `bash scripts/install.sh --fake`, additionally
+   installs the pinned SDK and validates the cluster packaging.
 
 2. Read the one number that matters. Across 30 real Virtax cluster
    pairs, paired difference variance was 227,304 against 2,829,791 for
@@ -93,6 +104,23 @@ Every clause is checked, not claimed:
 - The real credential never appears in responses, audit records, forks,
   or point metadata.
 
+## Common random numbers, deliberately
+
+Both forks inherit the same userspace RNG state, so they draw the same
+random numbers. That is intentional and is the point of the estimator:
+common random numbers, a standard variance-reduction technique in
+simulation, so the only remaining difference is the treatment. It is
+not a secret-randomness leak, because the two kinds of randomness are
+kept apart. Experiment randomness lives in the seeded userspace RNG
+and the deterministic tape, shared by design and hash-verified. Secret
+randomness never enters the machine at all: the real credential stays
+outside the fork behind the WhoIs proxy, forks hold only a worthless
+dummy, and no token, key, or nonce is generated from the shared RNG.
+Anything that must be unpredictable per fork must be minted outside
+the point or reseeded after fork; Counterpoint's proxy design does
+exactly that by keeping authority in fork identity, not in fork
+memory.
+
 ## Measured on a real Virtax cluster
 
 Environment: Virtax 0.1.21, single node nested in a boxd machine
@@ -135,7 +163,8 @@ in `results/cluster-session2.json`:
 | Cross-seed unpaired difference variance | 2,829,791 |
 | Variance ratio | 0.0803, about 92 percent lower paired variance |
 | Paired outcome correlation | 0.9241 |
-| Mean paired difference | 414.97 |
+| Mean paired difference | 414.97, 95% t CI [236.94, 593.00] |
+| Variance ratio 95% bootstrap CI | [0.0299, 0.1651], 20,000 pair resamples |
 | Median paired difference | 373.11 |
 | Point ready, median / p95 | 0.214 s / 0.220 s |
 | Fork create with wait, median / p95 | 0.123 s / 0.169 s |
@@ -319,8 +348,14 @@ test, and xorath forks eight VMs from one point and publishes the
 winning branch. None of those estimates a treatment effect from paired forks with
 identical state and tape. WhoIs-bound secret proxying also has prior art
 in vx-branch and kiln, and egress proxies that hold the real key outside
-the machine exist too, such as Viltrum; Counterpoint's proxy is a
-supporting safety layer, not a claim to be the first secrets proxy.
+the machine exist too, such as Viltrum. Among fellow hackathon entries,
+Keygate builds a more mature dummy-credential WhoIs proxy than
+Counterpoint's, with route and method allowlists, rate and spend caps,
+audit, and streaming secret scanning; Porta and Cordon fence fork
+identity and secrets, and Sentry hardens fork egress policy. We
+acknowledge all of them: Counterpoint's proxy is a supporting safety
+layer integrated with the estimator, not a claim to be the first or
+the best secrets proxy.
 
 The narrow, measured claim is the paired estimator: identical live memory,
 identical event tape, exactly one treatment difference, hash verification

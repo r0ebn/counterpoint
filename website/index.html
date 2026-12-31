@@ -241,7 +241,8 @@ Your browser cannot play this video inline. <a href="https://github.com/r0ebn/co
 <tr><td>Completed pairs</td><td>30 of 30</td></tr>
 <tr><td>Variance ratio</td><td>0.0803</td></tr>
 <tr><td>Paired outcome correlation</td><td>0.9241</td></tr>
-<tr><td>Mean paired difference</td><td>414.97</td></tr>
+<tr><td>Mean paired difference</td><td>414.97, 95% t CI [236.94, 593.00]</td></tr>
+<tr><td>Variance ratio 95% bootstrap CI</td><td>[0.0299, 0.1651], 20,000 pair resamples</td></tr>
 <tr><td>Median paired difference</td><td>373.11</td></tr>
 <tr><td>Pair elapsed, median</td><td>2.852 s</td></tr>
 <tr><td>Zero-treatment difference</td><td>exactly 0</td></tr>
@@ -249,7 +250,7 @@ Your browser cannot play this video inline. <a href="https://github.com/r0ebn/co
 <tr><td>Direct egress from fork</td><td>blocked</td></tr>
 </tbody>
 </table>
-<p class="reveal">Every number above is reproducible from the published raw JSON with <code>npm run verify</code>. The separate local fixture, 60 pairs with variance ratio 0.0717, proves the logic without a cluster and is never mixed into the cluster claim.</p>
+<p class="reveal">Both forks draw the same random numbers on purpose: common random numbers, the standard simulation variance-reduction technique, so only the treatment differs. Secret randomness is kept apart, the real credential never enters the machine and no key or nonce is minted from the shared RNG. Every number above, confidence intervals included, is reproducible from the published raw JSON with <code>npm run verify</code>. The separate local fixture, 60 pairs with variance ratio 0.0717, proves the logic without a cluster and is never mixed into the cluster claim.</p>
 </section>
 
 <section id="proxy">
@@ -288,16 +289,16 @@ Your browser cannot play this video inline. <a href="https://github.com/r0ebn/co
 <p>Local proof from a fresh clone, Node 22 or later, no cluster touched:</p>
 <pre><code>git clone https://github.com/r0ebn/counterpoint
 cd counterpoint
-bash scripts/install.sh --fake
-npm test
-npm run verify</code></pre>
+npm run verify
+npm test</code></pre>
+<p>Under 60 seconds, Node standard library only, no install step: verify prints the confidence intervals and PASS lines for 30 pairs, ratio 0.0803, zero treatment exactly 0; test reports 17 passing, 0 failing. The full installer proof is <code>bash scripts/install.sh --fake</code>.</p>
 <p>The cluster path, operator prerequisites, and the 30-pair session runner are documented in the <a href="https://github.com/r0ebn/counterpoint#quickstart-cluster">README</a>, including the honest limits: the proxy image must be pullable by workers, and host-service installation is an operator action.</p>
 </section>
 
 <section id="prior-art" class="reveal">
 <p class="sec-label">07 · Honest scope</p>
 <h2>Prior art and the narrow claim</h2>
-<p>Counterfactual forking is not empty ground, and Counterpoint does not claim it is. Multiverse explores live counterfactual forking and debugging, Twin compares machine copies that differ by a key, MITOSIS searches speculative futures from one point, RewindLens replays event subsets on forks to isolate failure causes, mutfork forks a seeded machine per mutation test, and xorath forks eight VMs from one point and publishes the winning branch. WhoIs-bound secret proxying has prior art in vx-branch and kiln, and egress proxies holding the real key outside the machine exist too, such as Viltrum.</p>
+<p>Counterfactual forking is not empty ground, and Counterpoint does not claim it is. Multiverse explores live counterfactual forking and debugging, Twin compares machine copies that differ by a key, MITOSIS searches speculative futures from one point, RewindLens replays event subsets on forks to isolate failure causes, mutfork forks a seeded machine per mutation test, and xorath forks eight VMs from one point and publishes the winning branch. WhoIs-bound secret proxying has prior art in vx-branch and kiln, and egress proxies holding the real key outside the machine exist too, such as Viltrum. Among fellow hackathon entries, Keygate's dummy-credential WhoIs proxy is more mature than Counterpoint's, with allowlists, caps, audit, and secret scanning; Porta and Cordon fence fork identity and secrets, and Sentry hardens fork egress. Counterpoint's proxy is a supporting safety layer, not a claim to be first or best.</p>
 <p>Neighbouring hackathon projects copy a machine to test a migration, inject a crash, or scale a live workload, and several go deeper into the platform than Counterpoint does. Counterpoint asks a different question of the same primitive: not "can I copy this machine?" but "what did this one change cause?"</p>
 <div class="table-scroll"><table class="compare">
 <thead><tr><th>Approach</th><th>Fork is for</th><th>Held fixed</th><th>You learn</th></tr></thead>
